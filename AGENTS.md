@@ -70,6 +70,7 @@ listar docs/
 | Botón flotante de WhatsApp | reglas mobile de `CONVERSION_UX.md`; nota del 2026-10-09 en `HISTORY.md` | `src/components/WhatsAppFloat/WhatsAppFloat.astro`, `MainLayout.astro` |
 | Carrusel de proyectos en la home (mobile) | reglas mobile de `CONVERSION_UX.md`; nota del 2026-10-09 en `HISTORY.md` | `LandingProjectsCarousel.tsx`, `LandingFeaturedProjects.astro` |
 | Mockup de VINBOOK en la home | `docs/widget-demo-animacion.md`; nota del 2026-10-18 en `HISTORY.md` | `src/components/Landing/VinbookHeroMockup.tsx`, `LandingHero.astro` |
+| Popup de VINBOOK a los 5 s | reglas del popup en `CONVERSION_UX.md`; nota del 2026-10-25 en `HISTORY.md` | `src/components/VinbookPopup/VinbookPopup.astro`, `MainLayout.astro`, `VINBOOK_SIGNUP_URL` y `VINBOOK_FEATURES_URL` en `src/CONSTANTS.ts` |
 | Correo de contacto o soporte | `CONVERSION_UX.md` (canales) | `src/pages/api/contact.ts`, `src/pages/api/support.ts`, `src/lib/escapeHtml.ts` |
 | Páginas legales | nota del 2026-10-04 en `HISTORY.md` | `src/pages/politica-de-privacidad/`, `src/pages/terminos-y-condiciones/` |
 | Logo, isotipo, favicon | nota del 2026-10-09 en `HISTORY.md`; identidad en este archivo | `public/brand/`, `Header.tsx`, `MobileNav.tsx`, `FooterComponent.astro`, `MainLayout.astro` |
@@ -167,8 +168,11 @@ src/content/services/      fichas EN (colección services)
 src/content.config.ts      schema Zod y loaders glob; el segmento de URL es entry.id
 src/lib/escapeHtml.ts      escape de HTML para correos y JSON-LD
 src/components/            UI; React solo donde hay isla
-src/layouts/MainLayout.astro   header, footer y WhatsAppFloat
+src/layouts/MainLayout.astro   header, footer, popup de VINBOOK y WhatsAppFloat
 src/components/WhatsAppFloat/  botón fijo de WhatsApp
+src/components/VinbookPopup/   popup de VINBOOK a los 5 s
+public/vinbook/                wordmark oficial de VINBOOK (popup)
+public/fonts/                  Cormorant Garamond 500 e Inter del popup
 src/components/Landing/LandingProjectsCarousel.tsx  carrusel de proyectos, solo bajo md
 src/components/Landing/VinbookHeroMockup.tsx        mockup de reservas de la franja VINBOOK
 src/data/contactContext.ts mensajes de contacto y de soporte, contactPath(), supportPath() y whatsappUrl()
@@ -200,8 +204,18 @@ Botón flotante de WhatsApp (desde 2026-10-09). No sustituye `Hablemos de tu pro
 - Componente: `src/components/WhatsAppFloat/WhatsAppFloat.astro`, montado en `MainLayout.astro`. Sale en todas las páginas que usan ese layout.
 - Enlace: `whatsappUrl(DEFAULT_WHATSAPP_MESSAGE)` en `src/data/contactContext.ts`. Número: `WHATSAPP_NUMBER` en `src/CONSTANTS.ts`. No hardcodear otro `wa.me` ni usar `window.open`.
 - Mensaje general: `Hola, quiero hablar sobre un proyecto para mi negocio.`
-- Posición: abajo a la derecha, `z-index: 45`. El header está en `z-50` y el menú móvil en `z-10000`. No subirlo por encima del menú ni tapar la primaria.
+- Posición: abajo a la derecha, `z-index: 45`. El header está en `z-50`, el popup de VINBOOK en `z-index: 80` y el menú móvil en `z-10000`. No subirlo por encima del menú, del popup ni tapar la primaria. El popup tapa este botón solo mientras está abierto.
 - Los avisos de envío en `/contacto` y `/soporte` quedan por encima del botón (`containerStyle` del `Toaster`).
+
+Popup de VINBOOK (desde 2026-10-25). No sustituye `Hablemos de tu proyecto` ni la franja `Empezar ahora`.
+
+- Componente: `src/components/VinbookPopup/VinbookPopup.astro`, montado en `MainLayout.astro`.
+- A los 5 segundos de la primera página elegible de la pestaña. Cerrado en esa pestaña con `sessionStorage` (`vincode-vinbook-popup`).
+- No se abre en `/contacto`, `/soporte`, las páginas legales ni `/servicios/vincrm-crm-whatsapp-con-ia`.
+- `Empezar gratis` → `VINBOOK_SIGNUP_URL`. `Ver funciones` → `VINBOOK_FEATURES_URL`. Ambos en pestaña nueva, con `<a>`, sin `window.open`.
+- Wordmark oficial: `public/vinbook/logo-vinbook.svg`. No redibujarlo ni cambiarle el color sobre fondo claro.
+- Tarjeta vertical, máximo 420px, fondo `#f1f1f1`. El mockup entra con `preview` e `inert`: foto fija (Corte, Ana R., 18 jul, 12:00 PM, botón `Reservar`), sin recorrido. La franja no usa `preview`.
+- `z-index: 80`. Por debajo del menú móvil.
 
 Carrusel de proyectos en la home (desde 2026-10-09). Solo bajo `md`.
 

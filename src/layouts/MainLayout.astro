@@ -5,6 +5,7 @@ import MobileNav from "../components/Header/MobileNav";
 import Analytics from "@vercel/analytics/astro";
 import FooterComponent from "../components/Footer/FooterComponent.astro";
 import WhatsAppFloat from "../components/WhatsAppFloat/WhatsAppFloat.astro";
+import VinbookPopup from "../components/VinbookPopup/VinbookPopup.astro";
 import { ClientRouter } from "astro:transitions";
 
 const pathname = Astro.url.pathname;
@@ -99,6 +100,7 @@ const ogImageURL = new URL(image, siteUrl).toString();
         </main>
 
         <FooterComponent />
+        <VinbookPopup />
         <WhatsAppFloat />
 
         <script is:inline>

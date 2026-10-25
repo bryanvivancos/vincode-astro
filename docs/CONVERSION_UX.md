@@ -66,7 +66,7 @@ Exploración. Nunca compite en color, tamaño o posición con la primaria.
 
 | Producto | Texto | Destino |
 | --- | --- | --- |
-| VINBOOK | Un solo texto en todo el sitio. Hoy el sitio dice `Empezar ahora`. Pasar a `Empezar gratis` solo cuando el alta de VINBOOK sea realmente gratis | `https://vinbook.vincode.dev` |
+| VINBOOK | Franja, caso destacado y enlaces al producto: `Empezar ahora` o `Explorar VINBOOK`. El popup es aparte: `Empezar gratis` abre el alta y `Ver funciones` abre el ancla de funciones | `https://vinbook.vincode.dev` en la franja. El popup usa el alta y `#funciones`, abajo |
 | VIN DISPLAY y otros productos de servicio | CTA de ficha de servicio, luego primaria o WhatsApp del paquete | `/servicios/sistema-carteleria-digital` y equivalentes en español |
 
 VINBOOK no usa `/contacto`. Un lead de reservas que quiere el SaaS no debe llenar el formulario de la agencia.
@@ -128,15 +128,28 @@ El módulo VINBOOK vive como bloque de producto, con estilo distinto y CTA de pr
 
 ```text
 /  →  bloque VINBOOK (producto, no agencia)
-  →  "Empezar ahora"  (o "Empezar gratis" si el alta lo es)
+  →  "Empezar ahora"
   →  https://vinbook.vincode.dev
   →  registro / onboarding del producto
 ```
 
+Invitación aparte, sin sustituir la franja ni la primaria:
+
+```text
+página elegible  →  5 s  →  popup VINBOOK
+  →  "Empezar gratis"  →  https://vinbook.vincode.dev/admin/login
+  →  "Ver funciones"   →  https://vinbook.vincode.dev/#funciones
+```
+
 Reglas:
 
-- Un solo destino y un solo texto para VINBOOK en home, proyectos y footer.
+- En la franja, el caso destacado y el resto de enlaces al producto, VINBOOK mantiene `https://vinbook.vincode.dev`. El texto de la franja sigue siendo `Empezar ahora`. `Explorar VINBOOK` abre ese mismo dominio.
 - `Explorar VINBOOK` y `Empezar ahora` no pueden apuntar al mismo URL con intenciones distintas. Si ambos abren la app, usan el mismo texto.
+- El popup no hereda ese texto porque no abre la misma URL. `Empezar gratis` es el alta (`/admin/login`, pestaña nueva). `Ver funciones` es el ancla `#funciones`, también en pestaña nueva. Ninguno pasa por `/contacto`.
+- El popup no reemplaza `Hablemos de tu proyecto` ni se monta encima del menú móvil. Sale a los 5 segundos de la primera página elegible de la pestaña. Cerrar (X), Escape, clic en el fondo o cualquiera de los dos CTA lo guarda como cerrado en `sessionStorage` (`vincode-vinbook-popup`) y no vuelve en esa pestaña.
+- No se abre en `/contacto`, `/soporte`, `/politica-de-privacidad`, `/terminos-y-condiciones` ni en `/servicios/vincrm-crm-whatsapp-con-ia`. Esas pantallas ya tienen una tarea (conversación, postventa, texto legal o un lead que no es VINBOOK).
+- Tarjeta vertical de VINBOOK sobre la página de VINCODE: fondo `#f1f1f1` (el gris de sección de la home, `--color-background-section`), borde `#d1d5db`, radio 16px, ancho máximo 420px. Overlay `rgba(10, 14, 26, 0.55)`. El wordmark es el archivo oficial `public/vinbook/logo-vinbook.svg` (VIN `#0A0E1A`, BOOK `#0044EE`). No redibujarlo ni recolorarlo. Titular en Cormorant Garamond 500; el resto en Inter. La última línea del titular, el eyebrow y el botón principal usan `#1D4ED8`. Los dos botones van apilados a ancho completo. Debajo del texto va el mockup de reservas en `preview`, quieto y más chico (`zoom: 0.62`), con `p-8` dentro de cada columna para que el contenido no quede contra el borde del widget: Corte, Ana R., 18 de julio y 12:00 PM ya elegidos, y el botón dice `Reservar`. Va con `inert`. No recorre el demo ni muestra la confirmación. La franja de la home no usa `preview` y sigue animada, con `Continuar →`.
+- `z-index: 80`: por encima del header (`z-50`) y del WhatsApp (`z-index: 45`), por debajo del menú móvil (`z-10000`). En cualquier ancho los dos botones van a ancho completo. El logo mide 32px de alto y, desde 640px, 36px.
 - La ficha `/servicios/pagina-web-de-reservas` es un servicio a medida (desde S/ 1,099). No es el alta de VINBOOK. El copy de esa ficha debe decir que es una página de reservas hecha para el cliente, y ofrecer VINBOOK como alternativa de producto si aplica.
 - No crear una página intermedia `/vinbook` en este sitio salvo que esa página cierre el alta. Hoy no existe y el atajo externo es el camino corto.
 
@@ -271,6 +284,7 @@ Mobile es un funnel propio.
 - Pricing con 3 o más paquetes usa carrusel (`PricingCardsLayout`). En mobile, el primer paquete visible y el nombre del paquete deben entenderse sin adivinar que hay más slides. Los dots y las flechas no sustituyen un precio legible.
 - En home, bajo `md`, los proyectos destacados son un carrusel (`LandingProjectsCarousel`) que se pasa con el dedo o arrastrando con el mouse. Los puntos siguen eligiendo el caso. El autoplay se pausa durante el gesto. Desde `md`, los casos siguen apilados, sin carrusel.
 - El mockup de VINBOOK puede ocultarse bajo `md`. El texto y el CTA de producto no.
+- El popup de VINBOOK, cuando la ruta lo permite, es una tarjeta vertical con el mismo contenido en desktop y en mobile. Los botones ocupan el ancho de la tarjeta. El wordmark mide 32px de alto y, desde 640px, 36px. El fondo oscuro tapa el WhatsApp mientras el popup está abierto. El menú móvil sigue por encima.
 - Formularios: una columna, teclado adecuado (`type="tel"`, `type="email"`), sin campos extra respecto a desktop.
 - Ninguna página comercial termina en un bloque que solo enlace hacia fuera.
 
@@ -284,7 +298,9 @@ El CTA dice la acción y el resultado.
 | Seguir por WhatsApp | `Continuar por WhatsApp` |
 | Pedir un paquete ya visto | `Solicitar {paquete}` |
 | Ver trabajo | `Ver proyectos` |
-| Entrar a VINBOOK | Un solo texto de producto, coherente con si el alta es gratis o no |
+| Entrar a VINBOOK desde la franja o un caso | `Empezar ahora` o `Explorar VINBOOK`, hacia `https://vinbook.vincode.dev` |
+| Alta de VINBOOK desde el popup | `Empezar gratis` → `https://vinbook.vincode.dev/admin/login` |
+| Ver qué hace VINBOOK desde el popup | `Ver funciones` → `https://vinbook.vincode.dev/#funciones` |
 
 Evitar `Enviar`, `Solicitar`, `Contáctanos` y `Empecemos` cuando el destino es empezar una conversación de proyecto.
 
@@ -323,3 +339,4 @@ Si alguna respuesta empeora el funnel, el cambio no se publica así.
 - 2026-10-18: la ficha VINCRM reordena el relato. La primaria no cambia. No hay CTA de demo ni monto. Al escribir, responden en 24 h hábiles. FAQPage solo en esa ficha, sin `Offer`. Detalle en [HISTORY.md](./HISTORY.md).
 - 2026-10-18: el mockup de la franja VINBOOK conserva su tarjeta y recorre el demo solo (servicio, especialista, fecha, hora y `¡Reserva confirmada!`) mientras está en pantalla. Un clic lo deja manual. No crea una reserva y no sustituye `Empezar ahora`. Sigue oculto bajo `md`. Estructura y recorrido en [widget-demo-animacion.md](./widget-demo-animacion.md). Contexto en [HISTORY.md](./HISTORY.md).
 - 2026-10-22: `/soporte?servicio={slug}` rellena el selector y un mensaje de ayuda para las diez opciones publicadas (Setup Web, Landing Page, Tarjeta Digital, Link Bio, Portfolio, VINBOOK, Página Web de Reservas, VIN DISPLAY, Software a Medida y Software Licenciado). VINBOOK conserva `Hola, necesito ayuda con VINBOOK, el sistema de gestión de reservas.`. El resto usa `Hola, necesito ayuda con {opción}.`. El footer sigue en `/soporte`. No es un CTA de venta. Detalle en [HISTORY.md](./HISTORY.md).
+- 2026-10-25: popup de VINBOOK a los 5 segundos en las páginas con `MainLayout`, salvo contacto, soporte, legales y la ficha VINCRM. `Empezar gratis` → `https://vinbook.vincode.dev/admin/login`. `Ver funciones` → `https://vinbook.vincode.dev/#funciones`. La franja sigue en `Empezar ahora` → `https://vinbook.vincode.dev`. No reemplaza la primaria. Detalle en [HISTORY.md](./HISTORY.md).

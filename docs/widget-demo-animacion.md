@@ -12,14 +12,14 @@ La pantalla de confirmación usa las piezas del éxito del widget público (`¡R
 
 ## Estructura del widget
 
-Archivo: `src/components/Landing/VinbookHeroMockup.tsx`. La franja lo monta en `LandingHero.astro` dentro de un contenedor `hidden md:flex`. Bajo `md` no se ve. Desde `md` la tarjeta va en dos columnas. El CTA de la franja sigue siendo `Empezar ahora` → `https://vinbook.vincode.dev`. El mockup no crea una reserva.
+Archivo: `src/components/Landing/VinbookHeroMockup.tsx`. La franja lo monta sin `preview`, dentro de un contenedor `hidden md:flex`. Bajo `md` no se ve. Desde `md` la tarjeta va en dos columnas. El CTA de la franja sigue siendo `Empezar ahora` → `https://vinbook.vincode.dev`. El mockup no crea una reserva. El popup de VINCODE lo monta con `preview` e `inert`, dentro de un contenedor con `zoom: 0.62` y padding lateral. Ahí la tarjeta es siempre de dos columnas, con celdas `size-4`, columnas en `p-8` (el `zoom` achica ese aire) y radio `rounded-xl`, y no arranca el recorrido ni el puntero. El estado inicial es Corte, Ana R., día 18 y 12:00 PM. El botón dice `Reservar` y no abre la confirmación. `inert` saca esos botones del tabulador del popup. La franja no pasa `preview`: conserva `Continuar →`, el puntero y el paso a manual con un clic. La prop `preview` no usa el tope `compact`.
 
 Envoltura, según la prop `compact` (la franja la pasa):
 
 - `compact`: `max-w-sm md:max-w-md`
 - sin `compact`: `max-w-lg lg:max-w-none`
 
-La tarjeta (`ref` del alto y del puntero) es `relative flex flex-col overflow-hidden`, `rounded-2xl` y desde `md` `rounded-3xl`, borde `border-white/10`, fondo blanco. Es el sistema de coordenadas. El puntero es su último hijo y no se desmonta al abrir la confirmación.
+La tarjeta (`ref` del alto y del puntero) es `relative flex flex-col overflow-hidden`, `rounded-2xl` y desde `md` `rounded-3xl` (en `preview`, `rounded-xl`), borde `border-white/10`, fondo blanco. Es el sistema de coordenadas. En la franja el puntero es su último hijo y no se desmonta al abrir la confirmación. En `preview` no se monta.
 
 Estado: `serviceId`, `specialistId`, `selectedDate`, `selectedSlot`, `confirmed`. El calendario se muestra solo si hay servicio y especialista. El título grande es el nombre del servicio, o `Estudio Vinbook` si no hay ninguno. El subtítulo no cambia: `Reservas online · demo`.
 

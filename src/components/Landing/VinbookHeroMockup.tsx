@@ -32,6 +32,7 @@ type TourStatus = "ok" | "halt" | "hidden" | "retry";
 
 type Props = {
   compact?: boolean;
+  preview?: boolean;
 };
 
 function sleep(ms: number, timers: Set<number>) {
@@ -50,11 +51,16 @@ function nextFrame() {
   });
 }
 
-export default function VinbookHeroMockup({ compact = false }: Props) {
-  const [serviceId, setServiceId] = useState<string | null>(null);
-  const [specialistId, setSpecialistId] = useState<string | null>(null);
-  const [selectedDate, setSelectedDate] = useState<number | null>(null);
-  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
+export default function VinbookHeroMockup({
+  compact = false,
+  preview = false,
+}: Props) {
+  const [serviceId, setServiceId] = useState<string | null>(preview ? DEMO_SERVICE : null);
+  const [specialistId, setSpecialistId] = useState<string | null>(
+    preview ? DEMO_SPECIALIST : null,
+  );
+  const [selectedDate, setSelectedDate] = useState<number | null>(preview ? DEMO_DATE : null);
+  const [selectedSlot, setSelectedSlot] = useState<string | null>(preview ? DEMO_SLOT : null);
   const [confirmed, setConfirmed] = useState(false);
 
   const cardRef = useRef<HTMLDivElement>(null);
@@ -103,6 +109,8 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
   }
 
   useLayoutEffect(() => {
+    if (preview) return;
+
     const card = cardRef.current;
     const cursor = cursorRef.current;
     if (!card || !cursor) return;
@@ -275,17 +283,25 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
   return (
     <div
       className={`relative mx-auto w-full min-w-0 ${
-        compact ? "max-w-sm md:max-w-md" : "max-w-lg lg:max-w-none"
+        preview
+          ? ""
+          : compact
+            ? "max-w-sm md:max-w-md"
+            : "max-w-lg lg:max-w-none"
       }`}
     >
       <div
         ref={cardRef}
-        className="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl md:rounded-3xl"
+        className={`relative flex flex-col overflow-hidden border border-white/10 bg-white shadow-2xl ${
+          preview ? "rounded-xl" : "rounded-2xl md:rounded-3xl"
+        }`}
       >
         {confirmed ? (
           <div
             data-demo="confirmed"
-            className="flex w-full flex-1 flex-col items-center justify-center bg-white px-6 py-8 text-center"
+            className={`flex w-full flex-1 flex-col items-center justify-center bg-white text-center ${
+              preview ? "px-3 py-5" : "px-6 py-8"
+            }`}
           >
             <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-blue-600 text-white">
               <svg
@@ -302,7 +318,13 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
                 <path d="M20 6 9 17l-5-5" />
               </svg>
             </div>
-            <h3 className="font-serif text-2xl font-bold text-gray-900">¡Reserva confirmada!</h3>
+            <h3
+              className={`font-serif font-bold text-gray-900 ${
+                preview ? "text-lg" : "text-2xl"
+              }`}
+            >
+              ¡Reserva confirmada!
+            </h3>
             <p className="mt-2 max-w-xs text-sm text-gray-500">
               Enviamos los detalles a {DEMO_EMAIL}
             </p>
@@ -333,25 +355,47 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="border-b border-gray-100 p-5 md:border-b-0 md:border-r md:p-6">
-              <div className="mb-4 flex items-center gap-2">
-                <span className="flex size-7 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
+          <div className={preview ? "grid grid-cols-2" : "grid grid-cols-1 md:grid-cols-2"}>
+            <div
+              className={
+                preview
+                  ? "border-r border-gray-100 p-8"
+                  : "border-b border-gray-100 p-5 md:border-b-0 md:border-r md:p-6"
+              }
+            >
+              <div className={`flex items-center gap-2 ${preview ? "mb-2" : "mb-4"}`}>
+                <span
+                  className={`flex items-center justify-center rounded-full bg-blue-600 font-bold text-white ${
+                    preview ? "size-5 text-[10px]" : "size-7 text-xs"
+                  }`}
+                >
                   V
                 </span>
-                <span className="text-xs font-semibold tracking-wide text-blue-600">
+                <span
+                  className={`font-semibold tracking-wide text-blue-600 ${
+                    preview ? "text-[10px]" : "text-xs"
+                  }`}
+                >
                   ESTUDIO BARBER
                 </span>
               </div>
-              <h3 className="font-serif text-2xl font-bold text-gray-900 md:text-3xl">
+              <h3
+                className={`font-serif font-bold leading-tight text-gray-900 ${
+                  preview ? "text-base" : "text-2xl md:text-3xl"
+                }`}
+              >
                 {service?.name ?? "Estudio Vinbook"}
               </h3>
               <p className="mt-1 text-xs text-gray-400">Reservas online · demo</p>
 
-              <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+              <p
+                className={`text-[10px] font-semibold uppercase tracking-wider text-gray-400 ${
+                  preview ? "mt-3" : "mt-5"
+                }`}
+              >
                 Seleccione el servicio
               </p>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className={preview ? "mt-1.5 flex flex-col items-start gap-1.5" : "mt-2 flex flex-wrap gap-2"}>
                 {SERVICES.map((item) => {
                   const active = serviceId === item.id;
                   return (
@@ -366,7 +410,9 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
                         setSelectedDate(null);
                         setSelectedSlot(null);
                       }}
-                      className={`rounded-full border-2 border-solid px-3 py-1.5 text-xs ${
+                      className={`rounded-full border-2 border-solid ${
+                        preview ? "px-2 py-1 text-[10px]" : "px-3 py-1.5 text-xs"
+                      } ${
                         active
                           ? "border-gray-900 font-medium text-gray-900"
                           : "border-gray-200 text-gray-500"
@@ -378,7 +424,11 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
                 })}
               </div>
 
-              <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+              <p
+                className={`text-[10px] font-semibold uppercase tracking-wider text-gray-400 ${
+                  preview ? "mt-3" : "mt-5"
+                }`}
+              >
                 Especialista
               </p>
               <div className="relative mt-2">
@@ -397,7 +447,9 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
                             setSelectedDate(null);
                             setSelectedSlot(null);
                           }}
-                          className={`rounded-xl border-2 border-solid px-3 py-2 text-xs ${
+                          className={`rounded-xl border-2 border-solid ${
+                            preview ? "px-2 py-1.5 text-[10px]" : "px-3 py-2 text-xs"
+                          } ${
                             active
                               ? "border-gray-900 font-medium text-gray-900"
                               : "border-gray-200 text-gray-500"
@@ -416,14 +468,14 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
                 )}
               </div>
 
-              <p className="mt-6 text-[10px] text-gray-400">
+              <p className={`text-[10px] text-gray-400 ${preview ? "mt-3" : "mt-6"}`}>
                 Vinbook v1.0 — Desarrollado por{" "}
                 <span className="font-semibold text-gray-600">VINCODE</span>
               </p>
             </div>
 
-            <div className="bg-gray-50/80 p-5 md:p-6">
-              <div className="mb-4 flex items-center justify-between">
+            <div className={preview ? "bg-gray-50/80 p-8" : "bg-gray-50/80 p-5 md:p-6"}>
+              <div className={`flex items-center justify-between ${preview ? "mb-2" : "mb-4"}`}>
                 <p className="text-sm font-semibold text-gray-900">Julio 2026</p>
                 <div
                   className={`flex gap-1 text-gray-300 ${serviceId ? "" : "invisible"}`}
@@ -436,12 +488,20 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
 
               <div className="relative">
                 <div className={showCalendar ? undefined : "invisible"} aria-hidden={showCalendar ? undefined : true}>
-                  <div className="mb-1 grid grid-cols-7 gap-1 text-center text-[9px] font-medium text-gray-400">
+                  <div
+                    className={`mb-1 grid grid-cols-7 text-center text-[9px] font-medium text-gray-400 ${
+                      preview ? "gap-0.5" : "gap-1"
+                    }`}
+                  >
                     {WEEKDAYS.map((day) => (
                       <span key={day}>{day}</span>
                     ))}
                   </div>
-                  <div className="mb-5 grid grid-cols-7 gap-1 text-center text-[10px] text-gray-400">
+                  <div
+                    className={`grid grid-cols-7 text-center text-[10px] text-gray-400 ${
+                      preview ? "mb-3 gap-0.5" : "mb-5 gap-1"
+                    }`}
+                  >
                     {Array.from({ length: 35 }, (_, index) => {
                       const day = index - 1;
                       const inMonth = day > 0 && day <= 31;
@@ -458,7 +518,9 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
                             setSelectedDate(day);
                             setSelectedSlot(null);
                           }}
-                          className={`flex size-6 items-center justify-center rounded-full border-0 text-[10px] ${
+                          className={`flex items-center justify-center rounded-full border-0 ${
+                            preview ? "size-4 text-[9px]" : "size-6 text-[10px]"
+                          } ${
                             selected
                               ? "bg-blue-600 font-semibold text-white"
                               : inMonth
@@ -492,13 +554,23 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
                                 stopTour();
                                 setSelectedSlot(slot);
                               }}
-                              className={`rounded-lg border border-solid px-1 py-1.5 text-center text-[10px] ${
+                              className={`rounded-lg border border-solid px-1 text-center leading-tight ${
+                                preview ? "py-1 text-[9px]" : "py-1.5 text-[10px]"
+                              } ${
                                 active
                                   ? "border-blue-600 bg-blue-600 font-medium text-white"
                                   : "border-gray-200 bg-white text-gray-600"
                               }`}
                             >
-                              {slot}
+                              {preview ? (
+                                <>
+                                  {slot.slice(0, 5)}
+                                  <br />
+                                  {slot.slice(6)}
+                                </>
+                              ) : (
+                                slot
+                              )}
                             </button>
                           );
                         })}
@@ -516,13 +588,15 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
                     data-demo="continue"
                     disabled={!selectedDate || !selectedSlot}
                     onClick={() => {
-                      if (!selectedDate || !selectedSlot) return;
+                      if (preview || !selectedDate || !selectedSlot) return;
                       stopTour();
                       openConfirmation();
                     }}
-                    className="mt-4 w-full rounded-xl border-solid bg-blue-600 py-2.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    className={`w-full rounded-xl border-solid bg-blue-600 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40 ${
+                      preview ? "mt-2 py-2 text-[11px]" : "mt-4 py-2.5 text-xs"
+                    }`}
                   >
-                    Continuar →
+                    {preview ? "Reservar" : "Continuar →"}
                   </button>
                   <p className="mt-2 text-center text-[10px] text-gray-400">
                     Tu reserva se confirmará al instante.
@@ -540,6 +614,7 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
           </div>
         )}
 
+        {!preview && (
         <div
           ref={cursorRef}
           aria-hidden="true"
@@ -555,6 +630,7 @@ export default function VinbookHeroMockup({ compact = false }: Props) {
             />
           </svg>
         </div>
+        )}
       </div>
     </div>
   );

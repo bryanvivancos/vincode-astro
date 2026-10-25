@@ -312,3 +312,20 @@ El mismo día se registró el resto del selector, salvo `Otro`. El mensaje de VI
 Un slug de `/contacto` sigue sin rellenar soporte, y estos slugs no abren `/contacto`. El footer sigue en `/soporte`. El enlace de cada app es `https://www.vincode.dev/soporte?servicio={slug}`. Esas apps no viven en este repositorio.
 
 Archivos: `src/data/contactContext.ts` (`resolveSupportService`, `supportPath`, `SUPPORT_FORM_OPTIONS`), `src/components/SupportForm/SupportForm.tsx`. Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md). El siguiente paso que repite Vini está en [VINI.md](./VINI.md).
+
+---
+
+## 2026-10-25 — Popup de VINBOOK a los 5 segundos
+
+Invitación de producto sobre las páginas que usan `MainLayout`. No sustituye `Hablemos de tu proyecto` ni la franja de la home.
+
+- Aparece a los 5 segundos de la primera página elegible de la pestaña.
+- Cerrar, Escape, el fondo o cualquiera de los dos CTA lo deja cerrado el resto de esa pestaña (`sessionStorage`, clave `vincode-vinbook-popup`).
+- No se abre en `/contacto`, `/soporte`, `/politica-de-privacidad`, `/terminos-y-condiciones` ni en `/servicios/vincrm-crm-whatsapp-con-ia`.
+- `Empezar gratis` → `https://vinbook.vincode.dev/admin/login` (pestaña nueva).
+- `Ver funciones` → `https://vinbook.vincode.dev/#funciones` (pestaña nueva).
+- La franja sigue diciendo `Empezar ahora` y sigue yendo a `https://vinbook.vincode.dev`. El caso destacado sigue en `Explorar VINBOOK`.
+- Tarjeta vertical, fondo `#f1f1f1` (gris de sección de la home) y borde `#d1d5db`. Wordmark oficial en `public/vinbook/logo-vinbook.svg`. Tipografía del popup: Cormorant Garamond 500 en el titular e Inter en el resto (`public/fonts/`). El mockup de la franja entra en versión `preview`, chico (`zoom: 0.62`) y en dos columnas, dentro de la tarjeta. Cada columna lleva `p-8` para que el contenido no quede contra el borde del widget. Ahí no hay recorrido: queda fijo en Corte, Ana R., 18 jul y 12:00 PM, y el botón dice `Reservar`. La franja no usa `preview` y conserva el recorrido y `Continuar →`.
+- `z-index: 80`, entre el header (`z-50`) y el menú móvil (`z-10000`). Tapa el WhatsApp mientras está abierto.
+
+Archivo: `src/components/VinbookPopup/VinbookPopup.astro`, montado en `src/layouts/MainLayout.astro`. URLs en `VINBOOK_SIGNUP_URL` y `VINBOOK_FEATURES_URL` (`src/CONSTANTS.ts`). Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md). El siguiente paso que repite Vini está en [VINI.md](./VINI.md).
