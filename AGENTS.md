@@ -286,6 +286,8 @@ Tras cambios en `.astro`, `.ts`, `.tsx` o schema de content, correr `pnpm check`
 - TypeScript estricto (`astro/tsconfigs/strict`). JSX React en componentes `.tsx`.
 - Páginas y layout en `.astro`. Interacción en `.tsx` con directiva `client:*`.
 - Fichas como Markdown de content collections, validadas por Zod en `src/content.config.ts`. Colección ES `servicios`, EN `services`. El loader es `glob`.
+- `pricing`: `originalPrice` y `discount` son opcionales; `recurringPrice` (más `priceLabel` y `recurringLabel`) describe setup + mensualidad y deja ese paquete fuera del JSON-LD `Offer`. Redirects: la variante sin barra va en `astro.config.mjs`; la que lleva barra final, en `vercel.json`.
+- Fichas ES: `seoTitle` y `seoDescription` son opcionales. Si faltan, `/servicios/[id].astro` usa `{title} | VINCODE` y `cardDescription`. No se usan en las fichas EN.
 - El campo de la entrada es `id` (nombre de archivo, sin extensión). Ese `id` es el segmento de `/servicios/{id}` o `/services/{id}`. No usar `entry.slug`: el content layer ya no lo expone.
 - Alias de `?servicio=` en `/contacto` solo si está en el mapa de contacto de `src/data/contactContext.ts`; otro valor cae al mensaje general. En `/soporte` el mapa es aparte (`resolveSupportService`, `SUPPORT_FORM_OPTIONS`): las diez opciones del selector salvo `Otro`. Un slug de contacto no rellena soporte, y un slug de soporte no abre `/contacto` con mensaje de venta.
 - Estilos con utilidades Tailwind en `src/global.css` (Tailwind 4 por Vite, sin `tailwind.config`).

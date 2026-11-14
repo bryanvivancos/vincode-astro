@@ -6,8 +6,11 @@ interface PricingPackage {
     name: string;
     description: string;
     price: number;
-    originalPrice: number;
-    discount: string;
+    originalPrice?: number;
+    discount?: string;
+    priceLabel?: string;
+    recurringPrice?: number;
+    recurringLabel?: string;
     deliveryTime?: string;
     isPopular?: boolean;
     includes: string[];
@@ -30,6 +33,10 @@ const {
     canonicalUrl,
     pricing = [],
 } = Astro.props;
+
+const offerPackages = pricing.filter(
+    (pkg) => pkg.recurringPrice === undefined,
+);
 
 const organizationSchema = {
     "@context": "https://schema.org",
@@ -68,9 +75,10 @@ const serviceSchema = {
     },
     serviceType: serviceCategory,
     url: canonicalUrl,
-    ...(pricing &&
-        pricing.length > 0 && {
-            offers: pricing.map((pkg) => ({
+    // Un paquete con mensualidad (setup + recurrente) no cabe en un solo Offer
+    // con un único price: se omite en lugar de declarar un precio incorrecto.
+    ...(offerPackages.length > 0 && {
+            offers: offerPackages.map((pkg) => ({
                 "@type": "Offer",
                 name: pkg.name,
                 description: pkg.description,

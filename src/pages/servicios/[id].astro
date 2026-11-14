@@ -30,6 +30,8 @@ const {
     pricing,
     category,
     heroImage,
+    seoTitle,
+    seoDescription,
 } = data;
 
 const categoryMap: Record<string, string> = {
@@ -43,10 +45,10 @@ const serviceCategory = categoryMap[category] || "Servicios Digitales";
 const isVincrm = servicio.id === "vincrm-crm-whatsapp-con-ia";
 const pageTitle = isVincrm
     ? "VINCRM | CRM WhatsApp con IA | VINCODE"
-    : `${title} | ${BRAND_NAME}`;
+    : (seoTitle ?? `${title} | ${BRAND_NAME}`);
 const pageDescription = isVincrm
     ? "Gestiona tus conversaciones, oportunidades y citas desde WhatsApp con VINCRM, el CRM con IA de VINCODE que responde, califica y agenda clientes por ti."
-    : cardDescription;
+    : (seoDescription ?? cardDescription);
 
 const pathname = Astro.url.pathname;
 const siteUrl =

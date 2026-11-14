@@ -15,9 +15,10 @@ const SERVICES: Record<string, Omit<ContactService, "id">> = {
         message:
             "Hola, estoy interesado en el servicio de Landing Page de VINCODE.",
     },
-    "creacion-paginas-web-e-commerce": {
-        label: "Ecommerce",
-        message: "Hola, estoy interesado en el servicio de Ecommerce de VINCODE.",
+    "tienda-online": {
+        label: "tu tienda online",
+        message:
+            "Hola, estoy interesado en desarrollar una tienda online para mi negocio.",
     },
     "desarrollo-software-a-medida": {
         label: "software a medida",
@@ -75,7 +76,9 @@ const SERVICES: Record<string, Omit<ContactService, "id">> = {
 const ALIASES: Record<string, string> = {
     "landing-page": "desarrollo-pagina-web",
     software: "desarrollo-software-a-medida",
-    ecommerce: "creacion-paginas-web-e-commerce",
+    ecommerce: "tienda-online",
+    "desarrollo-de-tiendas-online": "tienda-online",
+    "creacion-paginas-web-e-commerce": "tienda-online",
     "custom-software": "desarrollo-software-a-medida",
     "vin-display": "sistema-carteleria-digital",
     "link-bio": "desarrollo-links-bio",

@@ -329,3 +329,33 @@ Invitación de producto sobre las páginas que usan `MainLayout`. No sustituye `
 - `z-index: 80`, entre el header (`z-50`) y el menú móvil (`z-10000`). Tapa el WhatsApp mientras está abierto.
 
 Archivo: `src/components/VinbookPopup/VinbookPopup.astro`, montado en `src/layouts/MainLayout.astro`. URLs en `VINBOOK_SIGNUP_URL` y `VINBOOK_FEATURES_URL` (`src/CONSTANTS.ts`). Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md). El siguiente paso que repite Vini está en [VINI.md](./VINI.md).
+
+---
+
+## 2026-11-14 — Tienda Online publicada
+
+Reemplaza la ficha `creacion-paginas-web-e-commerce` (estaba como Próximamente, con un proyecto de ejemplo y un plazo de 15 a 30 días que no se publican más).
+
+- Ficha: `src/content/servicios/desarrollo-de-tiendas-online.md`, `available: true`, categoría `web`. Ruta `/servicios/desarrollo-de-tiendas-online`.
+- Title `Desarrollo de Tiendas Online y Ecommerce | VINCODE` y description propios, con los campos opcionales `seoTitle` y `seoDescription` de la colección `servicios` (`src/content.config.ts`). Sin ellos, la ficha sigue usando `{title} | VINCODE` y `cardDescription`.
+- Primaria `Hablemos de tu proyecto` → `/contacto?servicio=tienda-online`. Mensaje: `Hola, estoy interesado en desarrollar una tienda online para mi negocio.`. Alias que resuelven a `tienda-online`: `desarrollo-de-tiendas-online`, `ecommerce` y `creacion-paginas-web-e-commerce`.
+- Sin precio publicado: no hay `#pricing`, `Ver Precios` ni `Offer` en el JSON-LD. Desde este cambio `ServicePageTemplate` oculta `Ver Precios` en cualquier ficha sin `pricing` (hoy también VIN CASH y VIN REST, ambas Próximamente).
+- `projects: []` a propósito: CATQUIZ y EUFORIA entran cuando haya capturas, URLs y permiso para publicarlos. Sin proyectos, la galería no se renderiza.
+- `/servicios/creacion-paginas-web-e-commerce` → 301 a la ficha nueva (`redirects` en `astro.config.mjs`). La variante con barra final no queda cubierta por el redirect, igual que `/contact/`.
+- `public/robots.txt`: se quitó el `Disallow` del slug viejo (para que se lea el 301) y se añadió el `Allow` de la ficha nueva.
+
+Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md). Lo que repite Vini está en [VINI.md](./VINI.md).
+
+---
+
+## 2026-11-14 — Tienda Emprende, sitemap y redirección
+
+Segundo cambio del mismo día sobre la ficha de Tienda Online. Corrige la nota anterior: la ficha ya tiene precio publicado.
+
+- Paquete `Tienda Emprende` en `src/content/servicios/desarrollo-de-tiendas-online.md`: `S/ 549` de setup (pago único) y `S/ 59/mes` de alojamiento y mantenimiento. Sin pagos en línea; las pasarelas se cotizan aparte. Nombre mostrado `Tienda Emprende` (sin `— VINCODE`, para que el mensaje de WhatsApp no repita la marca).
+- Schema de `pricing` ampliado sin romper fichas existentes: `originalPrice` y `discount` pasan a opcionales; nuevos opcionales `priceLabel`, `recurringPrice` y `recurringLabel`. `PricingSection.astro` oculta el «Antes» y el descuento cuando faltan y muestra `+ S/ {recurringPrice}/mes` bajo el precio único.
+- `ServiceSchema.astro` omite del JSON-LD los paquetes con `recurringPrice`: un `Offer` con un único `price` los representaría mal.
+- `robots.txt` declara `https://www.vincode.dev/sitemap-index.xml`, que es el archivo que genera `@astrojs/sitemap`. `/sitemap.xml` no existe como archivo; la regla de `vercel.json` que lo reescribe a `sitemap-0.xml` no aparece en la config local del adapter y no se pudo comprobar.
+- `vercel.json` suma un redirect 301 de `/servicios/creacion-paginas-web-e-commerce/` (con barra final) a la ficha nueva. Astro no admite declarar las dos variantes en `redirects` (las trata como la misma ruta). La variante sin barra sigue en `astro.config.mjs`.
+
+Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md). Lo que repite Vini está en [VINI.md](./VINI.md).

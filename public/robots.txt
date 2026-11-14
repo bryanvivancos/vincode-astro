@@ -53,9 +53,9 @@ Allow: /servicios/setup-web-y-asesoria-seo/
 Allow: /servicios/software-licenciado/
 Allow: /servicios/sistema-carteleria-digital/
 Allow: /servicios/pagina-web-de-reservas/
+Allow: /servicios/desarrollo-de-tiendas-online/
 
 Disallow: /servicios/punto-de-venta/
-Disallow: /servicios/creacion-paginas-web-e-commerce/
 Disallow: /servicios/sistema-para-restaurante/
 
 
@@ -77,4 +77,4 @@ Disallow: /services/vin-rest/
 # Disallow: /api/
 
 # Sitemap
-Sitemap: https://www.vincode.dev/sitemap.xml
+Sitemap: https://www.vincode.dev/sitemap-index.xml

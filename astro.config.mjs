@@ -13,6 +13,10 @@ export default defineConfig({
    compressHTML: true,
    redirects: {
       "/contact": "/contacto",
+      "/servicios/creacion-paginas-web-e-commerce": {
+         status: 301,
+         destination: "/servicios/desarrollo-de-tiendas-online",
+      },
    },
    
    build: {

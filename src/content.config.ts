@@ -47,8 +47,11 @@ const serviceSchema = {
             name: z.string(),
             description: z.string(),
             price: z.number(),
-            originalPrice: z.number(),
-            discount: z.string(),
+            originalPrice: z.number().optional(),
+            discount: z.string().optional(),
+            priceLabel: z.string().optional(),
+            recurringPrice: z.number().optional(),
+            recurringLabel: z.string().optional(),
             deliveryTime: z.string().optional(),
             isPopular: z.boolean().optional(),
             includes: z.array(z.string()),
@@ -68,6 +71,8 @@ const servicios = defineCollection({
     schema: z.object({
         ...serviceSchema,
         heroImage: z.string().optional(),
+        seoTitle: z.string().optional(),
+        seoDescription: z.string().optional(),
     }),
 });
 

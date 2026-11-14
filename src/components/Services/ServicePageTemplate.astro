@@ -37,8 +37,11 @@ type PricingPackage = {
     name: string;
     description: string;
     price: number;
-    originalPrice: number;
-    discount: string;
+    originalPrice?: number;
+    discount?: string;
+    priceLabel?: string;
+    recurringPrice?: number;
+    recurringLabel?: string;
     deliveryTime?: string;
     isPopular?: boolean;
     includes: string[];
@@ -90,6 +93,7 @@ const illustrationMap: Record<string, any> = {
     "desarrollo-software-a-medida": CustomSoftwareIllustration,
     "sistema-carteleria-digital": VinDisplayIllustration,
     "creación-paginas-web-ecommerce": EcommerceIllustration,
+    "desarrollo-de-tiendas-online": EcommerceIllustration,
     "software-licenciado": TechniqueSupportIllustration,
     "punto-de-venta": PointOfServiceIllustration,
     "sistema-para-restaurante": VinRestIllustration,
@@ -152,12 +156,16 @@ const breadcrumbItems = [
                                 d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                         </svg> -->
                     </a>
-                    <a
-                        href="#pricing"
-                        class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-200 text-text-primary font-semibold rounded-full transition-all duration-200 hover:border-primary hover:text-primary"
-                    >
-                        Ver Precios
-                    </a>
+                    {
+                        pricing.length > 0 && (
+                            <a
+                                href="#pricing"
+                                class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-200 text-text-primary font-semibold rounded-full transition-all duration-200 hover:border-primary hover:text-primary"
+                            >
+                                Ver Precios
+                            </a>
+                        )
+                    }
                 </div>
             </div>
 

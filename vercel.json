@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/servicios/creacion-paginas-web-e-commerce/",
+      "destination": "/servicios/desarrollo-de-tiendas-online",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
