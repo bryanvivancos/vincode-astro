@@ -2,7 +2,7 @@
 
 Guía de comportamiento para agentes en este repositorio. No reemplaza `docs/`: indica qué leer, en qué orden, y cuándo el código manda sobre un documento.
 
-Sitio comercial de VINCODE (`https://www.vincode.dev`): Astro 7, Node `>=22.12.0`, salida estática, islas React, Tailwind 4, deploy en Vercel. El paquete es `pnpm` (`packageManager` en `package.json`). No hay base de datos, autenticación, RLS, pagos ni webhooks de entrada.
+Sitio comercial de VINCODE (`https://www.vincode.dev`): Astro 7, Node `24.x`, salida estática, islas React, Tailwind 4, deploy en Vercel. El paquete es `pnpm` (`packageManager` en `package.json`). No hay base de datos, autenticación, RLS, pagos ni webhooks de entrada.
 
 ## Regla fundamental
 
