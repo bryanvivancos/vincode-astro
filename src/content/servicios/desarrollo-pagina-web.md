@@ -5,7 +5,7 @@ title: Desarrollo de Páginas Web (Landing Page)
 icon: RocketIcon
 cardDescription: Página web diseñada para convertir visitas en clientes o ventas con SEO optimizado.
 available: true
-subtitle: "Landing page que convierte visitas en clientes desde el primer clic"
+subtitle: "Página Web que convierte visitas en clientes desde el primer clic"
 description: "Página web orientada 100% a la conversión. Formulario conectado directamente a tu email, botón de WhatsApp directo y SEO optimizado para campañas publicitarias. Diseño estratégico que guía al visitante hacia la acción que necesitas: comprar, registrarse o contactarte. Perfecta para lanzamientos de productos, servicios o campañas de marketing digital."
 demosTitle: "Landing Pages"
 heroImage: "/desarrollo-pagina-web.svg"
