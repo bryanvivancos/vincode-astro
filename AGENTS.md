@@ -188,6 +188,10 @@ VINCRM (`vincrm-crm-whatsapp-con-ia`) no usa `ServicePageTemplate`; la página e
 
 Islas: `client:load` en header y menú móvil; `client:visible` en formularios y bloques bajo el fold. Páginas estáticas declaran `prerender = true`. APIs y `/soporte` declaran `prerender = false` (`output: "static"` + adapter Vercel). El adapter se importa desde `@astrojs/vercel`. `compressHTML: true` en `astro.config.mjs` conserva la compresión de espacios de antes de Astro 7.
 
+Node y Vercel: `engines.node` es `24.x` en `package.json` (el rango abierto dejaba a Vercel usar Node 26). El adapter `@astrojs/vercel` 11.0.16 no conoce Node 24: compila en 24, pero fija las funciones en `nodejs22.x` y avisa en cada build. No cambiar `engines` sin revisar antes qué versiones soporta el adapter. Estado y pendientes de producción en `docs/HISTORY.md` (2026-11-15).
+
+SEO de índices: `robots.txt` declara `https://www.vincode.dev/sitemap-index.xml` (generado por `@astrojs/sitemap`). Un redirect de una ruta con y sin barra final no cabe en `redirects` de Astro (las trata como la misma): la variante sin barra va en `astro.config.mjs` y la que lleva barra, en `vercel.json`.
+
 Identidad pública (teléfono, WhatsApp, correo) sale de `src/CONSTANTS.ts`. No hardcodear otra en la UI. `ServiceSchema.astro` repite el teléfono en otro formato: si cambia `phone`, actualizar el schema en el mismo cambio.
 
 Logo horizontal e isotipo (desde 2026-10-09). No volver al wordmark `Vin<0de`.
@@ -286,7 +290,7 @@ Tras cambios en `.astro`, `.ts`, `.tsx` o schema de content, correr `pnpm check`
 - TypeScript estricto (`astro/tsconfigs/strict`). JSX React en componentes `.tsx`.
 - Páginas y layout en `.astro`. Interacción en `.tsx` con directiva `client:*`.
 - Fichas como Markdown de content collections, validadas por Zod en `src/content.config.ts`. Colección ES `servicios`, EN `services`. El loader es `glob`.
-- `pricing`: `originalPrice` y `discount` son opcionales; `recurringPrice` (más `priceLabel` y `recurringLabel`) describe setup + mensualidad y deja ese paquete fuera del JSON-LD `Offer`. Redirects: la variante sin barra va en `astro.config.mjs`; la que lleva barra final, en `vercel.json`.
+- `pricing`: `originalPrice` y `discount` son opcionales; `recurringPrice` (más `priceLabel` y `recurringLabel`) describe setup + mensualidad y deja ese paquete fuera del JSON-LD `Offer`. Redirects con y sin barra final: ver «SEO de índices».
 - Fichas ES: `seoTitle` y `seoDescription` son opcionales. Si faltan, `/servicios/[id].astro` usa `{title} | VINCODE` y `cardDescription`. No se usan en las fichas EN.
 - El campo de la entrada es `id` (nombre de archivo, sin extensión). Ese `id` es el segmento de `/servicios/{id}` o `/services/{id}`. No usar `entry.slug`: el content layer ya no lo expone.
 - Alias de `?servicio=` en `/contacto` solo si está en el mapa de contacto de `src/data/contactContext.ts`; otro valor cae al mensaje general. En `/soporte` el mapa es aparte (`resolveSupportService`, `SUPPORT_FORM_OPTIONS`): las diez opciones del selector salvo `Otro`. Un slug de contacto no rellena soporte, y un slug de soporte no abre `/contacto` con mensaje de venta.

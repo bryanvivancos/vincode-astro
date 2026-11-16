@@ -334,14 +334,14 @@ Archivo: `src/components/VinbookPopup/VinbookPopup.astro`, montado en `src/layou
 
 ## 2026-11-14 — Tienda Online publicada
 
-Reemplaza la ficha `creacion-paginas-web-e-commerce` (estaba como Próximamente, con un proyecto de ejemplo y un plazo de 15 a 30 días que no se publican más).
+Reemplaza la ficha `creacion-paginas-web-e-commerce`, que estaba como Próximamente, con un proyecto de ejemplo y un plazo de 15 a 30 días que no se publican más. La primera versión no tenía precio ni cubría el redirect con barra final: lo resuelve la nota siguiente.
 
 - Ficha: `src/content/servicios/desarrollo-de-tiendas-online.md`, `available: true`, categoría `web`. Ruta `/servicios/desarrollo-de-tiendas-online`.
 - Title `Desarrollo de Tiendas Online y Ecommerce | VINCODE` y description propios, con los campos opcionales `seoTitle` y `seoDescription` de la colección `servicios` (`src/content.config.ts`). Sin ellos, la ficha sigue usando `{title} | VINCODE` y `cardDescription`.
 - Primaria `Hablemos de tu proyecto` → `/contacto?servicio=tienda-online`. Mensaje: `Hola, estoy interesado en desarrollar una tienda online para mi negocio.`. Alias que resuelven a `tienda-online`: `desarrollo-de-tiendas-online`, `ecommerce` y `creacion-paginas-web-e-commerce`.
-- Sin precio publicado: no hay `#pricing`, `Ver Precios` ni `Offer` en el JSON-LD. Desde este cambio `ServicePageTemplate` oculta `Ver Precios` en cualquier ficha sin `pricing` (hoy también VIN CASH y VIN REST, ambas Próximamente).
+- `ServicePageTemplate` oculta `Ver Precios` en cualquier ficha sin `pricing` (hoy VIN CASH y VIN REST).
 - `projects: []` a propósito: CATQUIZ y EUFORIA entran cuando haya capturas, URLs y permiso para publicarlos. Sin proyectos, la galería no se renderiza.
-- `/servicios/creacion-paginas-web-e-commerce` → 301 a la ficha nueva (`redirects` en `astro.config.mjs`). La variante con barra final no queda cubierta por el redirect, igual que `/contact/`.
+- `/servicios/creacion-paginas-web-e-commerce` → 301 a la ficha nueva (`redirects` en `astro.config.mjs`). La variante con barra final se cubrió después (nota siguiente).
 - `public/robots.txt`: se quitó el `Disallow` del slug viejo (para que se lea el 301) y se añadió el `Allow` de la ficha nueva.
 
 Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md). Lo que repite Vini está en [VINI.md](./VINI.md).
@@ -355,7 +355,35 @@ Segundo cambio del mismo día sobre la ficha de Tienda Online. Corrige la nota a
 - Paquete `Tienda Emprende` en `src/content/servicios/desarrollo-de-tiendas-online.md`: `S/ 549` de setup (pago único) y `S/ 59/mes` de alojamiento y mantenimiento. Sin pagos en línea; las pasarelas se cotizan aparte. Nombre mostrado `Tienda Emprende` (sin `— VINCODE`, para que el mensaje de WhatsApp no repita la marca).
 - Schema de `pricing` ampliado sin romper fichas existentes: `originalPrice` y `discount` pasan a opcionales; nuevos opcionales `priceLabel`, `recurringPrice` y `recurringLabel`. `PricingSection.astro` oculta el «Antes» y el descuento cuando faltan y muestra `+ S/ {recurringPrice}/mes` bajo el precio único.
 - `ServiceSchema.astro` omite del JSON-LD los paquetes con `recurringPrice`: un `Offer` con un único `price` los representaría mal.
-- `robots.txt` declara `https://www.vincode.dev/sitemap-index.xml`, que es el archivo que genera `@astrojs/sitemap`. `/sitemap.xml` no existe como archivo; la regla de `vercel.json` que lo reescribe a `sitemap-0.xml` no aparece en la config local del adapter y no se pudo comprobar.
+- `robots.txt` declara `https://www.vincode.dev/sitemap-index.xml`, que es el archivo que genera `@astrojs/sitemap`. `/sitemap.xml` no existe como archivo; la regla de `vercel.json` que lo reescribe a `sitemap-0.xml` no aparece en la config local del adapter; su efecto en producción se comprobó después (nota del 2026-11-15).
 - `vercel.json` suma un redirect 301 de `/servicios/creacion-paginas-web-e-commerce/` (con barra final) a la ficha nueva. Astro no admite declarar las dos variantes en `redirects` (las trata como la misma ruta). La variante sin barra sigue en `astro.config.mjs`.
 
 Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md). Lo que repite Vini está en [VINI.md](./VINI.md).
+
+---
+
+## 2026-11-15 — Node.js 24, producción y pendientes
+
+Estado tras publicar Tienda Online. Los hechos de verificación vienen del responsable del proyecto salvo que se diga lo contrario.
+
+**Node.js y Vercel**
+
+- `package.json` fija `engines.node` en `24.x` (commit `c8a43e4`, antes `>=22.12.0`). El rango abierto dejaba a Vercel usar Node 26.x. Validado en local con Node 24.16.0 (`pnpm check` y `pnpm build`). Vercel reconoció el cambio a 24.x y completó build y deployment de ese commit.
+- `@astrojs/vercel` 11.0.16 solo conoce Node 18, 20 y 22. Con un build en Node 24 avisa `not supported by Vercel Serverless Functions` y escribe `"runtime": "nodejs22.x"` en `.vercel/output/functions/*/.vc-config.json`. Compilación en 24, funciones (`/api/contact`, `/api/support`, `/soporte`) en 22. Verificado localmente en los artefactos; no se probaron las funciones en producción.
+
+**Sitemap y redirecciones (verificado en producción por HTTP)**
+
+- `/sitemap-index.xml` y `/sitemap.xml` responden 200. `robots.txt` declara `sitemap-index.xml`.
+- `/servicios/creacion-paginas-web-e-commerce` y la misma con barra final responden 301 hacia `/servicios/desarrollo-de-tiendas-online`. Solo se comprobó la primera respuesta, no la cadena completa ni el estado final del destino (`curl -L`).
+- Ubicación de las reglas: sin barra en `astro.config.mjs`; con barra y la reescritura de `/sitemap.xml` en `vercel.json`. Esas dos no aparecen en `.vercel/output/config.json` local, pero producción las aplica.
+
+**Pendientes vigentes**
+
+- Revisión visual de la ficha de Tienda Online en escritorio y móvil (nunca se hizo con navegador).
+- Prueba real del formulario de `/contacto` y de los endpoints `/api/contact`, `/api/support` y `/soporte` en producción, ahora con runtime Node 22.
+- Los `<h2>` de subtítulo y descripción de `ServicePageTemplate.astro` van antes del `<h1>` en todas las fichas. Corrección propuesta: pasarlos a `<p>` con las mismas clases, tras revisar estilos globales de `h2`.
+- El footer toma los cinco primeros servicios disponibles (`slice(0, 5)`); la lista cambia al publicar un servicio. Ver [CONVERSION_UX.md](./CONVERSION_UX.md).
+- Los servicios destacados de la home son una lista fija (`featuredSlugs` en `LandingServices.astro`); Tienda Online no está incluida. Es decisión comercial.
+- CATQUIZ y EUFORIA no están publicados en el portafolio: `projects: []` en la ficha hasta tener capturas, URLs y permiso.
+
+Vigente en [AGENTS.md](../AGENTS.md) (Node, runtime, sitemap y redirects) y [CONVERSION_UX.md](./CONVERSION_UX.md).
