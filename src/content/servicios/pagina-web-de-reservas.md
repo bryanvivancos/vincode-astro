@@ -55,6 +55,8 @@ projects:
             description: "Ejemplos de página de reservas",
             img: "/reservas-img2",
             imgGallery: ["reservas-img2", "reservas-img1", "reservas-img3"],
+            url: "https://vin-book-template.vercel.app/",
+            ctaLabel: "Ver ejemplo",
         },
     ]
 faqData:

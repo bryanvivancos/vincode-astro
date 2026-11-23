@@ -27,9 +27,14 @@ benefits:
     icon: "Square3StackIcon"
     title: "Control para administrar tu negocio"
     description: "Incorporamos herramientas para gestionar productos, precios y pedidos según tus necesidades, sin depender de un desarrollador para cada actualización del catálogo."
-# Los proyectos se incorporarán cuando se validen las capturas, URLs y permisos
-# para publicar CATQUIZ y EUFORIA. No mostrar ejemplos ficticios.
-projects: []
+# Solo casos reales publicados. CATQUIZ se suma cuando se validen capturas, URL y permiso.
+projects:
+  - title: "EUFORIA Makeup Store"
+    description: "Tienda online de maquillaje con catálogo organizado por categorías, variantes de productos, carrito y pedidos por WhatsApp."
+    img: "/euforia-desktop.webp"
+    imgGallery: ["euforia-desktop", "euforia-mobile"]
+    url: "https://euforiamakeup-store.vercel.app/"
+    ctaLabel: "Ver tienda online"
 pricing:
   - id: 1
     name: "Tienda Emprende"

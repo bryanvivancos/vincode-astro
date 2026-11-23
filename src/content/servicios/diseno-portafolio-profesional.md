@@ -36,6 +36,7 @@ projects:
             description: "Muestra tu trabajo con un portfolio profesional en línea.",
             img: "/portfolio-web.webp",
             imgGallery: ["portfolio-web", "portfolio-web-2"],
+            url: "https://heybryan.net/",
         },
     ]
 faqData:

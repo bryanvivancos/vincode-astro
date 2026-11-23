@@ -384,6 +384,26 @@ Estado tras publicar Tienda Online. Los hechos de verificación vienen del respo
 - Los `<h2>` de subtítulo y descripción de `ServicePageTemplate.astro` van antes del `<h1>` en todas las fichas. Corrección propuesta: pasarlos a `<p>` con las mismas clases, tras revisar estilos globales de `h2`.
 - El footer toma los cinco primeros servicios disponibles (`slice(0, 5)`); la lista cambia al publicar un servicio. Ver [CONVERSION_UX.md](./CONVERSION_UX.md).
 - Los servicios destacados de la home son una lista fija (`featuredSlugs` en `LandingServices.astro`); Tienda Online no está incluida. Es decisión comercial.
-- CATQUIZ y EUFORIA no están publicados en el portafolio: `projects: []` en la ficha hasta tener capturas, URLs y permiso.
+- CATQUIZ no está publicado en la ficha de Tienda Online hasta tener capturas, URL y permiso. EUFORIA se publicó el 2026-11-22 (ver nota de ese día).
 
 Vigente en [AGENTS.md](../AGENTS.md) (Node, runtime, sitemap y redirects) y [CONVERSION_UX.md](./CONVERSION_UX.md).
+
+---
+
+## 2026-11-22 — Proyectos realizados con enlace al sitio real
+
+- EUFORIA Makeup Store publicado en `/servicios/desarrollo-de-tiendas-online` con autorización del responsable del proyecto. URL `https://euforiamakeup-store.vercel.app/`. Botón `Ver tienda online`.
+- Capturas reales del sitio, tomadas con Chrome headless el 2026-11-22: `public/services-imgs/euforia-desktop` (catálogo, 1440×1152) y `euforia-mobile` (inicio y catálogo a 390×844, dos teléfonos sobre `#f1f1f1`). `.webp` de 960px para la miniatura y `.png` para el visor, misma proporción 1.25 que `data-pswp-width/height` de `Gallery.tsx`.
+- Schema de `projects` (`src/content.config.ts`): `url` (URL válida y solo `https://`) y `ctaLabel`, ambos opcionales. El texto del botón sale de una sola función en el template, así que el texto visible y el `aria-label` no pueden quedar distintos. Las fichas EN no se tocaron.
+- Botón `Ver proyecto` con las URLs que ya estaban en `projects` de `src/CONSTANTS.ts`: portafolio (`https://heybryan.net/`), Link Bio (`https://bio.catquiz.pe`), tarjeta digital (`https://card.catquiz.pe`). Reservas usa `Ver ejemplo` hacia `https://vin-book-template.vercel.app/`. Las cinco respondieron 200 el 2026-11-22.
+- Sin botón, a propósito: landing page (usa las capturas del portafolio, no un caso de landing propio), VIN DISPLAY (su enlace es la misma ficha) y Setup Web (imagen placeholder).
+- La sección de proyectos subió por encima de precios en todas las fichas con `ServicePageTemplate`.
+- `Gallery.tsx` recibe `alt` (título del caso, numerado si hay varias capturas) y carga las miniaturas con `loading="lazy"`.
+- Revisión visual en dev de la sección en Tienda Online y Portafolio, a 1440px y 390px. No es la revisión completa de la ficha que sigue pendiente en la nota del 2026-11-15.
+
+**Pendientes para una tarea aparte**
+
+- Footer: `FooterComponent.astro` toma `getCollection("servicios")` sin ordenar y corta con `.slice(0, 5)`. El orden cambió entre builds del mismo código (caché de `.astro` vs build limpio), así que los cinco servicios del footer pueden variar en un deploy. Corrección propuesta: ordenar antes de cortar.
+- Tests: no hay test runner. Nada automático comprueba que el botón aparezca solo con `url`, su texto por defecto ni `target`/`rel`. La propuesta es un test que compile el sitio y revise los anchors en las fichas generadas.
+
+Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md) («Funnel servicios»).

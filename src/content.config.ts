@@ -32,6 +32,14 @@ const serviceSchema = {
             description: z.string(),
             img: z.string(),
             imgGallery: z.array(z.string()),
+            url: z
+                .string()
+                .url()
+                .refine((value) => value.startsWith("https://"), {
+                    message: "Project url must use https://",
+                })
+                .optional(),
+            ctaLabel: z.string().optional(),
         })
     ),
     faqData: z.array(

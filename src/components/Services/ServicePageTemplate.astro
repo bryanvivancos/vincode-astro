@@ -30,6 +30,8 @@ type Project = {
     description: string;
     img?: string;
     imgGallery: Array<string>;
+    url?: string;
+    ctaLabel?: string;
 };
 
 type PricingPackage = {
@@ -101,6 +103,10 @@ const illustrationMap: Record<string, any> = {
 };
 
 const IllustrationComponent = serviceSlug ? illustrationMap[serviceSlug] : null;
+
+// Single source for the project CTA text: visible label and aria-label must match.
+const DEFAULT_PROJECT_CTA = "Ver proyecto";
+const projectCtaLabel = (project: Project) => project.ctaLabel ?? DEFAULT_PROJECT_CTA;
 const contactHref = contactPath(serviceSlug);
 
 const breadcrumbItems = [
@@ -265,13 +271,7 @@ const breadcrumbItems = [
     </div>
 </section>
 
-{
-    pricing && pricing.length > 0 && (
-        <PricingSection packages={pricing} serviceName={serviceTitle} />
-    )
-}
-
-<!-- Sección: Ejemplos / Demos -->
+<!-- Sección: Proyectos realizados (prueba antes del precio) -->
 {
     projects.length > 0 && (
         <section class="py-20 md:py-24 bg-gray-50">
@@ -298,6 +298,7 @@ const breadcrumbItems = [
                                             <GalleryReact
                                                 galleryID={`demo-${index}`}
                                                 images={project.imgGallery}
+                                                alt={project.title}
                                                 client:visible
                                             />
                                         </div>
@@ -316,6 +317,31 @@ const breadcrumbItems = [
                                             <p class="text-sm md:text-xl text-gray-500 max-w-2xl leading-relaxed">
                                                 {project.description}
                                             </p>
+                                            {project.url && (
+                                                <a
+                                                    href={project.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    aria-label={`${projectCtaLabel(project)}: ${project.title} (se abre en una pestaña nueva)`}
+                                                    class="inline-flex items-center justify-center gap-2 mt-2 px-6 py-3 border-2 border-gray-200 text-text-primary font-semibold rounded-full transition-all duration-200 hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                                >
+                                                    {projectCtaLabel(project)}
+                                                    <svg
+                                                        class="w-4 h-4"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        viewBox="0 0 24 24"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <path
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M14 5h5v5m0-5L10 14M19 14v5H5V5h5"
+                                                        />
+                                                    </svg>
+                                                </a>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
@@ -324,6 +350,12 @@ const breadcrumbItems = [
                 </div>
             </div>
         </section>
+    )
+}
+
+{
+    pricing && pricing.length > 0 && (
+        <PricingSection packages={pricing} serviceName={serviceTitle} />
     )
 }
 

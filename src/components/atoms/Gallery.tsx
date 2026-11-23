@@ -5,9 +5,11 @@ import "photoswipe/style.css";
 export default function GalleryReact({
     galleryID,
     images,
+    alt = "Imagen de servicio",
 }: {
     galleryID: string;
     images: Array<string>;
+    alt?: string;
 }) {
     useEffect(() => {
         let lightbox = new PhotoSwipeLightbox({
@@ -37,7 +39,9 @@ export default function GalleryReact({
                     >
                         <img
                             src={`/services-imgs/${img}.webp`}
-                            alt="Imagen de servicio"
+                            alt={images.length > 1 ? `${alt} — captura ${index + 1}` : alt}
+                            loading="lazy"
+                            decoding="async"
                             className="md:w-96 rounded-md object-cover"
                         />
                     </a>

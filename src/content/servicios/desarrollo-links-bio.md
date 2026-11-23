@@ -42,6 +42,7 @@ projects:
             description: "Déjanos crear un centro para todos tus enlaces importantes.",
             img: "/cq-link-bio.webp",
             imgGallery: ["cq-link-bio"],
+            url: "https://bio.catquiz.pe",
         },
     ]
 faqData:

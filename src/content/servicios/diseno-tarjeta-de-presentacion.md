@@ -42,6 +42,7 @@ projects:
             description: "Muestra tus datos relevantes y de contacto en una Tarjeta Profesional de Presentación Digital",
             img: "/catquiz-digital-card.webp",
             imgGallery: ["catquiz-digital-card","vincode-card"],
+            url: "https://card.catquiz.pe",
         },
     ]
 faqData:
