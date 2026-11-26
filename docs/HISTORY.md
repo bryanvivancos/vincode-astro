@@ -392,7 +392,7 @@ Vigente en [AGENTS.md](../AGENTS.md) (Node, runtime, sitemap y redirects) y [CON
 
 ## 2026-11-22 — Proyectos realizados con enlace al sitio real
 
-- EUFORIA Makeup Store publicado en `/servicios/desarrollo-de-tiendas-online` con autorización del responsable del proyecto. URL `https://euforiamakeup-store.vercel.app/`. Botón `Ver tienda online`.
+- EUFORIA Makeup Store publicado en `/servicios/desarrollo-de-tiendas-online` con autorización del responsable del proyecto. URL `https://euforiamakeup-store.vincode.dev/` (desde 2026-11-26; `vercel.app` redirige a ese dominio). Botón `Ver tienda online`.
 - Capturas reales del sitio, tomadas con Chrome headless el 2026-11-22: `public/services-imgs/euforia-desktop` (catálogo, 1440×1152) y `euforia-mobile` (inicio y catálogo a 390×844, dos teléfonos sobre `#f1f1f1`). `.webp` de 960px para la miniatura y `.png` para el visor, misma proporción 1.25 que `data-pswp-width/height` de `Gallery.tsx`.
 - Schema de `projects` (`src/content.config.ts`): `url` (URL válida y solo `https://`) y `ctaLabel`, ambos opcionales. El texto del botón sale de una sola función en el template, así que el texto visible y el `aria-label` no pueden quedar distintos. Las fichas EN no se tocaron.
 - Botón `Ver proyecto` con las URLs que ya estaban en `projects` de `src/CONSTANTS.ts`: portafolio (`https://heybryan.net/`), Link Bio (`https://bio.catquiz.pe`), tarjeta digital (`https://card.catquiz.pe`). Reservas usa `Ver ejemplo` hacia `https://vin-book-template.vercel.app/`. Las cinco respondieron 200 el 2026-11-22.
@@ -407,3 +407,11 @@ Vigente en [AGENTS.md](../AGENTS.md) (Node, runtime, sitemap y redirects) y [CON
 - Tests: no hay test runner. Nada automático comprueba que el botón aparezca solo con `url`, su texto por defecto ni `target`/`rel`. La propuesta es un test que compile el sitio y revise los anchors en las fichas generadas.
 
 Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md) («Funnel servicios»).
+
+## 2026-11-26 — EUFORIA en el portafolio, Tiendas Online en la home y encabezados de las fichas
+
+- EUFORIA Makeup Store se suma a `projects` de `src/CONSTANTS.ts` (`/nuestros-proyectos`), con las capturas `euforia-desktop` y `euforia-mobile` que ya estaban en `public/services-imgs/`. La home no usa ese arreglo (`LandingFeaturedProjects.astro` tiene sus propios casos), así que no se destaca allí. La URL pasó a `https://euforiamakeup-store.vincode.dev/` en la ficha y en el portafolio.
+- `desarrollo-de-tiendas-online` entra en `featuredSlugs` de `LandingServices.astro` («Qué puedes contratar»): nueve tarjetas, tres filas completas en desktop. Enlace `/servicios/desarrollo-de-tiendas-online`; datos desde la colección.
+- `ServicePageTemplate.astro`: el subtítulo del hero y la descripción pasan de `h2` a `p` con las mismas clases. El `h1` queda como primer encabezado de la página. Es un cambio semántico, sin efecto visual esperado (Tailwind preflight iguala encabezados y párrafos); `VincrmServicePage.astro` ya tenía su propia estructura y no se tocó.
+- EUFORIA pasa a ser el primer proyecto de `/nuestros-proyectos` (primera posición de `projects` en `src/CONSTANTS.ts`; el orden de la página es el del arreglo) y el primer caso de «Trabajo seleccionado» en la home (`LANDING_FEATURED_PROJECTS` en `src/data/landing.ts`, que sirve al carrusel móvil y a los casos apilados). Su problema y solución se redactaron desde las funciones ya publicadas de la tienda; sin cifras ni testimonios.
+- El CTA del hero de la home cambia de `Hablemos de tu proyecto` a `Hablemos de tu negocio` (`LANDING_HERO.primaryCta`, destino `/contacto`). Header, menú móvil, cierre de home y demás páginas conservan `Hablemos de tu proyecto`. Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md).

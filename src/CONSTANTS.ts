@@ -48,6 +48,15 @@ export const navbar_items = [
 // PROYECTOS
 export const projects = [
   {
+    title: 'EUFORIA Makeup Store',
+    description: 'Tienda online de maquillaje con catálogo organizado por categorías, variantes de productos, carrito y pedidos por WhatsApp.',
+    category: 'Tienda online',
+    img: '/euforia-desktop.webp',
+    imgGallery: ['euforia-desktop', 'euforia-mobile'],
+    url: 'https://euforiamakeup-store.vincode.dev/',
+    goToWeb: true
+  },
+  {
     title: 'Portfolio Profesional',
     description: 'Un portfolio que no solo muestra proyectos, sino que cuenta una historia profesional. Diseño interactivo y responsive que captura la atención de reclutadores y clientes, optimizado para aparecer en las primeras búsquedas de Google.',
     category: 'Web',

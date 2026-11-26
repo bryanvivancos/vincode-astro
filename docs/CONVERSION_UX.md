@@ -41,7 +41,8 @@ Una sola acción ocupa el nivel primario en cada pantalla. Las demás bajan de p
 | --- | --- |
 | Texto | `Hablemos de tu proyecto` |
 | Destino | `/contacto` |
-| Dónde | Header (desktop y mobile), hero, cierre de home, cierre de páginas comerciales |
+| Dónde | Header (desktop y mobile), cierre de home, cierre de páginas comerciales |
+| Excepción | El hero de la home dice `Hablemos de tu negocio` (mismo destino `/contacto`; ver nota del 2026-11-26 en [HISTORY.md](./HISTORY.md)) |
 | Resultado que el usuario debe anticipar | Una página para contar el proyecto y continuar por WhatsApp o por correo |
 
 Variantes prohibidas para esa misma acción: `Empecemos`, `Empecemos Ahora`, `Contáctanos`, `Conversemos`, `Solicitar una reunión`, `Solicitar Cotización`, `Enviar`.
@@ -111,7 +112,7 @@ Conversación. No hay página de gracias hoy; el toast no sustituye un siguiente
 
 Orden recomendado de la home:
 
-1. Hero — promesa + primaria `Hablemos de tu proyecto` + secundaria `Ver proyectos`.
+1. Hero — promesa + primaria `Hablemos de tu negocio` + secundaria `Ver proyectos`.
 2. Confianza — números y, en cuanto existan, logos.
 3. Problemas — cada problema con un siguiente paso (servicio o contacto).
 4. Soluciones — cada bloque enlaza a servicios concretos.
@@ -227,7 +228,7 @@ Propósito de cada bloque:
 | Servicios | Qué se contrata | `Ver detalles` + `Ver servicios` |
 | Clientes | Quién ya confió | Ninguno que saque al usuario como única acción de la zona |
 | Precios | Cuánto cuesta empezar | WhatsApp del paquete o primaria |
-| Cierre | Siguiente paso | Primaria, el mismo texto del hero |
+| Cierre | Siguiente paso | Primaria `Hablemos de tu proyecto` |
 
 La promesa del hero tiene que nombrar el resultado de negocio (vender, reservar, operar) y el tipo de cliente. “Soluciones digitales” solo no alcanza.
 
@@ -317,7 +318,7 @@ Antes de modificar cualquier página comercial, componente de navegación, CTA, 
 
 Comprobar en concreto:
 
-1. ¿La primaria sigue diciendo `Hablemos de tu proyecto` y sigue yendo a `/contacto`?
+1. ¿La primaria sigue diciendo `Hablemos de tu proyecto` (`Hablemos de tu negocio` en el hero de la home) y sigue yendo a `/contacto`?
 2. ¿VINBOOK sigue en un clic hacia la app, sin mezclarse con el formulario de la agencia?
 3. ¿El cambio suma clics, una página intermedia o una decisión que el visitante no necesita?
 4. ¿La página comercial sigue teniendo un siguiente paso visible, también en mobile?
@@ -328,7 +329,7 @@ Si alguna respuesta empeora el funnel, el cambio no se publica así.
 ## Estado implementado (octubre 2026)
 
 - Home (`src/pages/index.astro`): Hero → franja VINBOOK → confianza → problemas → soluciones → proyectos → proceso → servicios → clientes → precios → CTA final.
-- Primaria `Hablemos de tu proyecto` → `/contacto` en hero, cierre, problemas, header (desde 640px), menú móvil, `/servicios`, fichas, `/sobre-nosotros`, `/nuestros-proyectos` y la tarjeta `Solución a medida`.
+- Primaria `Hablemos de tu proyecto` → `/contacto` en cierre, problemas, header (desde 640px), menú móvil, `/servicios`, fichas, `/sobre-nosotros`, `/nuestros-proyectos` y la tarjeta `Solución a medida`. El hero de la home usa `Hablemos de tu negocio` hacia el mismo destino.
 - Franja VINBOOK: `Empezar ahora` → `https://vinbook.vincode.dev`. El caso destacado sigue diciendo `Explorar VINBOOK` y abre el mismo dominio. Ese funnel no se modificó.
 - Soluciones y proceso siguen sin enlaces propios.
 - Fichas: primaria → `/contacto?servicio={slug}` vía `contactPath()`. `Ver precios` apunta a `#pricing` y solo aparece si la ficha tiene `pricing`. Los paquetes dicen `Solicitar {nombre}` y abren WhatsApp.

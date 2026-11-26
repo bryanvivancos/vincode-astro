@@ -33,7 +33,7 @@ projects:
     description: "Tienda online de maquillaje con catálogo organizado por categorías, variantes de productos, carrito y pedidos por WhatsApp."
     img: "/euforia-desktop.webp"
     imgGallery: ["euforia-desktop", "euforia-mobile"]
-    url: "https://euforiamakeup-store.vercel.app/"
+    url: "https://euforiamakeup-store.vincode.dev/"
     ctaLabel: "Ver tienda online"
 pricing:
   - id: 1

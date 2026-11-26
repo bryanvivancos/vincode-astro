@@ -3,7 +3,7 @@ export const LANDING_HERO = {
   title: "Convertimos problemas de negocio en soluciones digitales",
   subtitle:
     "Diseñamos y desarrollamos sitios web, software y automatizaciones que ayudan a tu negocio a vender mejor, trabajar más rápido y crecer.",
-  primaryCta: { label: "Hablemos de tu proyecto", href: "/contacto" },
+  primaryCta: { label: "Hablemos de tu negocio", href: "/contacto" },
   secondaryCta: { label: "Ver proyectos", href: "#proyectos" },
 };
 
@@ -82,6 +82,23 @@ export type FeaturedProject = {
 };
 
 export const LANDING_FEATURED_PROJECTS: FeaturedProject[] = [
+  {
+    name: "EUFORIA Makeup Store",
+    category: "Web · Tienda online",
+    description:
+      "Tienda online de maquillaje con catálogo por categorías, variantes de productos, carrito y pedidos por WhatsApp.",
+    problem:
+      "Vender maquillaje con muchos tonos y colores pide un catálogo claro y una forma simple de recibir pedidos.",
+    solution:
+      "Tienda online con catálogo organizado por categorías, variantes de productos, carrito de compras y pedidos por WhatsApp.",
+    image: "/services-imgs/euforia-desktop.webp",
+    imageAlt: "Captura de pantalla de EUFORIA Makeup Store, tienda online de maquillaje",
+    cta: {
+      label: "Ver tienda online",
+      href: "https://euforiamakeup-store.vincode.dev/",
+      external: true,
+    },
+  },
   {
     name: "VINBOOK",
     category: "Software · Reservas",
