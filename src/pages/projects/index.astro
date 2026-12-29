@@ -51,9 +51,16 @@ export const prerender = true;
                                     <GalleryReact
                                         galleryID={`project-${index}`}
                                         images={project.imgGallery}
+                                        alt={project.fillGallery ? project.title : undefined}
+                                        fill={project.fillGallery}
                                         client:visible
                                     />
                                 </div>
+                                {project.imageNote && (
+                                    <p class="text-xs text-text-secondary leading-relaxed">
+                                        {project.imageNote}
+                                    </p>
+                                )}
                             </div>
 
                             {/* Descripción - Derecha */}
@@ -82,6 +89,17 @@ export const prerender = true;
                                         </svg>
                                     </a>
                                 </div>
+                                {project.product && (
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="inline-block rounded-full border border-primary/20 bg-primary-light px-3 py-1 text-xs font-semibold text-primary">
+                                            {project.product}
+                                        </span>
+                                        <span class="text-xs font-semibold text-text-secondary">
+                                            {project.category}
+                                        </span>
+                                    </div>
+                                )}
+
 
                                 <h2 class="text-xl md:text-2xl font-bold text-text-primary leading-tight">
                                     {project.title}
@@ -99,9 +117,8 @@ export const prerender = true;
                                         }
                                         class="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-semibold rounded-full transition-all duration-200 hover:bg-primary-hover hover:scale-105 hover:shadow-xl"
                                     >
-                                        {project.goToWeb
-                                            ? "Visitar el Sitio"
-                                            : "Ver detalles"}
+                                        {project.ctaLabel ??
+                                            (project.goToWeb ? "Visitar el Sitio" : "Ver detalles")}
                                         <svg
                                             class="w-5 h-5"
                                             fill="none"

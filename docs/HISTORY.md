@@ -339,7 +339,7 @@ Reemplaza la ficha `creacion-paginas-web-e-commerce`, que estaba como Próximame
 - Ficha: `src/content/servicios/desarrollo-de-tiendas-online.md`, `available: true`, categoría `web`. Ruta `/servicios/desarrollo-de-tiendas-online`.
 - Title `Desarrollo de Tiendas Online y Ecommerce | VINCODE` y description propios, con los campos opcionales `seoTitle` y `seoDescription` de la colección `servicios` (`src/content.config.ts`). Sin ellos, la ficha sigue usando `{title} | VINCODE` y `cardDescription`.
 - Primaria `Hablemos de tu proyecto` → `/contacto?servicio=tienda-online`. Mensaje: `Hola, estoy interesado en desarrollar una tienda online para mi negocio.`. Alias que resuelven a `tienda-online`: `desarrollo-de-tiendas-online`, `ecommerce` y `creacion-paginas-web-e-commerce`.
-- `ServicePageTemplate` oculta `Ver Precios` en cualquier ficha sin `pricing` (hoy VIN CASH y VIN REST).
+- `ServicePageTemplate` oculta `Ver Precios` en cualquier ficha sin `pricing` (en esa fecha VIN CASH y VIN REST; VIN CASH pasó a VINPOS el 2026-12-29).
 - `projects: []` a propósito: CATQUIZ y EUFORIA entran cuando haya capturas, URLs y permiso para publicarlos. Sin proyectos, la galería no se renderiza.
 - `/servicios/creacion-paginas-web-e-commerce` → 301 a la ficha nueva (`redirects` en `astro.config.mjs`). La variante con barra final se cubrió después (nota siguiente).
 - `public/robots.txt`: se quitó el `Disallow` del slug viejo (para que se lea el 301) y se añadió el `Allow` de la ficha nueva.
@@ -415,3 +415,64 @@ Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md) («Funnel servicios»).
 - `ServicePageTemplate.astro`: el subtítulo del hero y la descripción pasan de `h2` a `p` con las mismas clases. El `h1` queda como primer encabezado de la página. Es un cambio semántico, sin efecto visual esperado (Tailwind preflight iguala encabezados y párrafos); `VincrmServicePage.astro` ya tenía su propia estructura y no se tocó.
 - EUFORIA pasa a ser el primer proyecto de `/nuestros-proyectos` (primera posición de `projects` en `src/CONSTANTS.ts`; el orden de la página es el del arreglo) y el primer caso de «Trabajo seleccionado» en la home (`LANDING_FEATURED_PROJECTS` en `src/data/landing.ts`, que sirve al carrusel móvil y a los casos apilados). Su problema y solución se redactaron desde las funciones ya publicadas de la tienda; sin cifras ni testimonios.
 - El CTA del hero de la home cambia de `Hablemos de tu proyecto` a `Hablemos de tu negocio` (`LANDING_HERO.primaryCta`, destino `/contacto`). Header, menú móvil, cierre de home y demás páginas conservan `Hablemos de tu proyecto`. Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md).
+
+## 2026-12-29 — VINPOS: sistema de inventario, almacenes y punto de venta
+
+VIN CASH (`available: false`, «Próximamente») se publica como VINPOS. La marca ya había cambiado en el producto el 2026-12-11. Las funciones salen del código de `origin/main` de VINPOS (`49d768e`, 54 migraciones), no de textos viejos.
+
+- Ficha renombrada: `src/content/servicios/punto-de-venta.md` → `sistema-de-inventario-y-punto-de-venta.md`. Título `VINPOS - Sistema de inventario, almacenes y punto de venta`, `available: true`, `seoTitle` y `seoDescription` propios. Sin `pricing`: no hay precio aprobado y no se inventó uno. La ficha muestra `Consultar por precio`.
+- Plantilla: `ServicePageTemplate.astro` recibe `available` y, si la ficha está disponible y no tiene `pricing`, muestra `Consultar por precio` al lado de la primaria (mismo destino). VIN REST no cambia porque no está disponible.
+- Contacto: clave `vinpos` en `src/data/contactContext.ts` con el mensaje `Hola, estoy interesado en VINPOS, el sistema de inventario, almacenes y punto de venta de VINCODE.`. Los alias `punto-de-venta`, `vincash`, `vin-cash`, `point-of-service` y el slug nuevo resuelven a `vinpos`.
+- Redirects 301 desde `/servicios/punto-de-venta` (`astro.config.mjs`) y desde la variante con barra (`vercel.json`), el mismo mecanismo de Tiendas Online. `robots.txt` permite la ficha nueva y ya no bloquea la ruta vieja, para que se lea el 301. En el build local la ruta vieja ya no genera HTML y el sitemap lista solo la nueva.
+- Home: entra en `featuredSlugs` de `LandingServices.astro`, antes de Setup Web. Son diez tarjetas, así que la última fila de escritorio queda con una sola.
+- Facturación electrónica: la ficha la declara Próximamente, sin fecha. Hoy VINPOS emite un ticket interno en PDF con la leyenda `Documento interno de venta. Sin validez tributaria.`. No hay SUNAT, impresión térmica directa, modo sin conexión, multiempresa, variantes de producto ni exportación de reportes a Excel; la ficha no los promete.
+- VINI: `docs/VINI.md` deja de tratar a VIN CASH como Próximamente y agrega VINPOS (siguiente paso, sin precio, facturación electrónica futura).
+- Ficha en inglés: la primera versión de esta nota la regeneró como VINPOS; la nota siguiente (VINPOS en el portafolio) la reemplaza: la ficha EN se eliminó y `/services/point-of-service` redirige a la ficha en español.
+- Posicionamiento: la ficha dice «Disponible para demostraciones y cotizaciones» y tiene una pregunta frecuente sobre la demostración. No afirma instalaciones en producción: el producto no tiene una validada (ver pendientes).
+- Capturas reales de VINPOS (`origin/main` `49d768e`, entorno de Desarrollo con empresa ficticia, Chrome por depuración remota; solo navegación y lectura, sin tocar datos ni leer cookies o tokens): `public/services-imgs/vinpos-pos`, `vinpos-productos` y `vinpos-dashboard` (`.webp` de 960×768 para la miniatura y `.png` de 1920×1536 para el visor, proporción 1,25). Van como tres casos de una captura en `projects` (con tres miniaturas juntas, cada una quedaba de ~200 px e ilegible en la media columna). `demosTitle`: `Así se ve VINPOS`. Sin `url`: no hay demo pública.
+- Tratamiento de las capturas: antes de capturar se enmascararon en el DOM los nombres personales de los datos de prueba (el usuario de caja y tres clientes) como `Cajero Demo` y `Cliente Demo 1-3`, se corrigió solo en pantalla la errata `TRANFERENCIA INTERBANCARIA` → `TRANSFERENCIA INTERBANCARIA` del POS y se ocultó el botón flotante de las devtools de React Query (solo existe en dev). El resto es la interfaz sin cambios. Se comprobó en el DOM de las tres pantallas que no hubiera texto VINCASH, Ada369 o codigo369, ni imágenes externas; el logo que cargan es el isotipo «V» (solo su archivo se llama `VINCASH_logo.webp`).
+- No se capturaron Devoluciones, Compras, Almacenes, Transferencias ni Reportes: salen medio vacías o, en Reportes, dentro de un visor PDF que no se puede enmascarar.
+- Revisión visual de la ficha (Chrome headless, iframe de 390 px y 1440 px): hero y los dos CTA, diez tarjetas (dos columnas en escritorio, una en móvil), galería alternada, preguntas frecuentes y CTA final sin desbordes. La tarjeta `Próximamente: facturación electrónica` se distingue por su título y texto, no por un estilo propio.
+- Redirects comprobados en dev: `/servicios/punto-de-venta` y la variante con barra responden 301 a la ficha nueva. El 301 de `vercel.json` y la ausencia de cadena solo se pueden comprobar en Vercel.
+
+**Referencias antiguas en VINPOS (corregir en su repositorio, sin tocarlo desde aquí)**
+
+- `public/VINCASH_logo.webp` (logo de login, menú y barra lateral, `src/styles/variables.jsx:109`) y `public/VINCASH-ICON.ico` (favicon, `index.html:5`): el dibujo es el isotipo «V»; solo el nombre del archivo es antiguo.
+- `public/ada369logo.png` y `public/vincash.png`: sin referencias en `src`.
+- `src/components/organismos/POSDesign/VisorTicketVenta.jsx:12`: logo de ejemplo de un sitio de terceros (`cdn.forbes.com.mx`). No se verificó si se muestra al ver un ticket.
+- `src/components/organismos/LandingPages/LandingPagesWelcome.jsx:50-51`: enlaces a `codigo369.com` y `t.me/ada369react`; no se ven en el Home capturado.
+- `src/assets/bd-18-06-2025.sql`: volcado antiguo con URLs `i.ibb.co` (no visible).
+- Errata `TRANFERENCIA INTERBANCARIA` en las formas de pago del POS (no se verificó si viene de la base o del código).
+- `package.json` con `name` `post-react-curso` y mensajes internos con prefijo `VINCASH:`.
+
+
+**Pendientes**
+
+- Comprobar en Vercel: 301 de las dos variantes de la ruta vieja y que no haya una cadena de redirects hacia la ficha nueva (la regla destino va sin barra, como en Tiendas Online).
+- El producto no tiene todavía una instalación en producción validada; según su documentación, solo Desarrollo y local. Por eso la ficha se presenta como disponible para demostraciones y cotizaciones. Mantener ese texto hasta que exista una instalación validada.
+- Ficha EN: resuelta en la nota siguiente (301 a la ficha ES).
+- Licencia del código de partida (revisado el 2026-12-29 en `origin/main` de `vincode-pos-venta`, `49d768e`): el repositorio no tiene archivo de licencia, `package.json` es `private: true` y conserva el nombre `post-react-curso`, y `docs/continuidad-mvp.md` (fase 4, «Atribución») dice que no hay aviso de licencia y que los términos con los que se obtuvo el código de partida «los debe confirmar quien lo adquirió». Hay rastros de un origen como proyecto de un curso de terceros (`ada369logo.png` y `bd-18-06-2025.sql` en el repo; un pie de login y una pantalla de bienvenida que mencionaban al autor, ya retirados o comentados). Estado: **no hay autorización de comercialización confirmada** ni documentada. La web no la asume; esto exige que el responsable consiga y archive la autorización o licencia por escrito antes de vender VINPOS como producto propio.
+
+Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md). Lo que repite Vini está en [VINI.md](./VINI.md).
+
+## 2026-12-29 — VINPOS en el portafolio, capturas mejoradas y redirect EN
+
+Continúa la nota anterior.
+
+- **Redirect EN.** `/services/point-of-service` y la variante con barra responden 301 a `/servicios/sistema-de-inventario-y-punto-de-venta` (sin barra en `astro.config.mjs`, con barra en `vercel.json`, el mismo mecanismo de Tiendas Online). Se eliminó `src/content/services/point-of-service.md`: si siguiera existiendo, la ruta dinámica generaría una página en esa misma URL. Se revirtió el pase de `available` en `src/pages/services/[id].astro` (ya no hacía falta). `robots.txt` ya no bloquea la ruta EN (para que se lea el 301) y el sitemap no la lista. El alias `point-of-service` de `contactContext.ts` se conserva. No se tocaron `/services/ecommerce` ni `/services/vin-rest`.
+- **Capturas: ¿originales o CSS?** Ambos. Las originales (1440×1152) llevaban mucho espacio vacío y, reducidas a 384 px, el texto no se leía. Y en `Gallery.tsx` las miniaturas medían 384 px fijos dentro de una tarjeta de ~500 px: dejaban márgenes laterales y, con tres juntas, cada una quedaba de ~200 px. Se recapturó con viewports más angostos (POS y Dashboard 1100×880, Productos 1280×1024; todas a 1920×1536 con el `.png` para el visor y `.webp` de 960 px) y se agregó un modo opcional en la galería (`fillGallery`, ver abajo). Los mismos archivos `vinpos-pos`, `vinpos-productos` y `vinpos-dashboard`; no hay copias.
+- **Captura del POS.** Muestra una venta en curso con cinco productos de demostración (total `S/ 389.00`), sin cobrarla. En Dev, agregar productos crea una venta pendiente; se descartó con el botón `Eliminar venta` de la propia app (`Venta eliminada`) y no se generó cobro, ticket ni movimiento de caja. Mismo enmascarado de nombres y corrección en pantalla de la errata que en la nota anterior.
+- **Galería.** `Gallery.tsx` recibe `fill` (por defecto `false`, sin cambios para las demás fichas). Con `fill`, las miniaturas llenan la tarjeta y, si las imágenes son impares, la primera ocupa todo el ancho. El campo `fillGallery` (opcional) de `projects[]` lo activa en `src/content.config.ts`, `ServicePageTemplate.astro` y en las páginas de portafolio. Las imágenes se amplían con el visor PhotoSwipe de siempre (`data-pswp` 1920×1536). La ficha pasa de una captura por caso con miniatura de 384 px a miniatura a ancho de tarjeta.
+- **Portafolio.** VINPOS es el primer proyecto de `projects` en `src/CONSTANTS.ts`, seguido de EUFORIA. Título `Sistema de inventario, almacenes y punto de venta para Coralla`, producto `VINPOS`, categoría `Desarrollo de software a medida`, descripción tal como se pidió, tres capturas, nota `Capturas de la versión demostrativa de VINPOS, con datos ficticios. No muestran datos reales de Coralla.` y CTA `Conocer VINPOS` hacia la ficha. Campos nuevos opcionales en la lista: `product`, `ctaLabel`, `imageNote` y `fillGallery`. `/nuestros-proyectos` y `/projects` (misma lista y mismo marcado) los usan: etiqueta con producto y categoría sobre el título, nota bajo la galería y el texto del CTA. Los demás proyectos no cambian.
+- **Home.** `LANDING_FEATURED_PROJECTS` (`src/data/landing.ts`) abre con `VINPOS para Coralla`: descripción del portafolio, problema y solución redactados solo con funciones ya verificadas (sin resultados, métricas ni testimonios), CTA `Conocer VINPOS` interno. Campos nuevos opcionales `imageFit` e `imageNote`: con `imageFit: "contain"` la captura 1,25 se muestra completa dentro del marco 16:9 (sobre el color de fondo de la captura) en vez de recortarse; lo aplican `LandingFeaturedProjects.astro` y `LandingProjectsCarousel.tsx`. Los demás casos siguen en `cover`.
+- **Revisión visual** (Chrome, 390 px y escritorio): ficha, `/nuestros-proyectos` y home (tarjeta de escritorio y carrusel móvil) sin recortes ni desbordes. El primer enlace de cada proyecto del portafolio muestra la URL; en VINPOS es una ruta interna que abre en otra pestaña, igual que ya ocurre con VIN DISPLAY.
+- **Build.** El sitemap lista solo la ficha ES; no hay HTML en `/services/point-of-service` ni en `/servicios/punto-de-venta`; ambos redirects están en la salida (`.vercel/output/config.json`) con 301.
+
+**Pendientes**
+
+- Comprobar en Vercel las cuatro reglas 301 (las dos rutas viejas, con y sin barra) y que no haya cadenas.
+- Confirmar con el responsable que Coralla autoriza aparecer como cliente en el portafolio y la home (el nombre se publicó por indicación explícita).
+- Derechos de comercialización del código de partida de VINPOS: siguen sin confirmarse (ver la nota anterior).
+- Referencias antiguas dentro de VINPOS, por corregir en su repositorio (ver la nota anterior).
+
+Vigente en [CONVERSION_UX.md](./CONVERSION_UX.md) y [AGENTS.md](../AGENTS.md).

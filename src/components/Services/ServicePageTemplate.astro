@@ -32,6 +32,7 @@ type Project = {
     imgGallery: Array<string>;
     url?: string;
     ctaLabel?: string;
+    fillGallery?: boolean;
 };
 
 type PricingPackage = {
@@ -62,6 +63,7 @@ interface ServicesPageProps {
     heroImage?: string;
     serviceSlug?: string;
     pricing?: PricingPackage[];
+    available?: boolean;
 }
 
 const {
@@ -75,6 +77,7 @@ const {
     heroImage,
     serviceSlug,
     pricing = [],
+    available = false,
 } = Astro.props as ServicesPageProps;
 
 const illustrationMap: Record<string, any> = {
@@ -97,7 +100,7 @@ const illustrationMap: Record<string, any> = {
     "creación-paginas-web-ecommerce": EcommerceIllustration,
     "desarrollo-de-tiendas-online": EcommerceIllustration,
     "software-licenciado": TechniqueSupportIllustration,
-    "punto-de-venta": PointOfServiceIllustration,
+    "sistema-de-inventario-y-punto-de-venta": PointOfServiceIllustration,
     "sistema-para-restaurante": VinRestIllustration,
     "desarrollo-pagina-web": LandingPageIllustration,
 };
@@ -169,6 +172,17 @@ const breadcrumbItems = [
                                 class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-200 text-text-primary font-semibold rounded-full transition-all duration-200 hover:border-primary hover:text-primary"
                             >
                                 Ver Precios
+                            </a>
+                        )
+                    }
+                    {
+                        // Servicio disponible sin precio aprobado: mismo destino de contacto.
+                        pricing.length === 0 && available && (
+                            <a
+                                href={contactHref}
+                                class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-200 text-text-primary font-semibold rounded-full transition-all duration-200 hover:border-primary hover:text-primary"
+                            >
+                                Consultar por precio
                             </a>
                         )
                     }
@@ -299,6 +313,7 @@ const breadcrumbItems = [
                                                 galleryID={`demo-${index}`}
                                                 images={project.imgGallery}
                                                 alt={project.title}
+                                                fill={project.fillGallery}
                                                 client:visible
                                             />
                                         </div>

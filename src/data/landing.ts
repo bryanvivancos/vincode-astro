@@ -78,10 +78,33 @@ export type FeaturedProject = {
   result?: string;
   image: string;
   imageAlt: string;
+  /** `contain` muestra la captura completa (sin recortar) dentro del marco 16:9. */
+  imageFit?: "contain";
+  imageNote?: string;
   cta: { label: string; href: string; external?: boolean };
 };
 
 export const LANDING_FEATURED_PROJECTS: FeaturedProject[] = [
+  {
+    name: "VINPOS para Coralla",
+    category: "Software a medida · Inventario y punto de venta",
+    description:
+      "Sistema diseñado para centralizar la gestión de productos, inventario, almacenes, ventas y movimientos de caja de Coralla, facilitando el control de sus operaciones comerciales.",
+    problem:
+      "Una operación comercial con productos, almacenes, ventas y caja necesita controlarse desde un solo lugar.",
+    solution:
+      "VINPOS reúne el punto de venta, el stock por almacén, las sucursales, la caja con turnos, las compras y los reportes en una sola aplicación web.",
+    image: "/services-imgs/vinpos-pos.webp",
+    imageAlt:
+      "Captura del punto de venta de VINPOS con una venta en curso, en su versión demostrativa",
+    imageFit: "contain",
+    imageNote:
+      "Capturas de la versión demostrativa de VINPOS, con datos ficticios. No muestran datos reales de Coralla.",
+    cta: {
+      label: "Conocer VINPOS",
+      href: "/servicios/sistema-de-inventario-y-punto-de-venta",
+    },
+  },
   {
     name: "EUFORIA Makeup Store",
     category: "Web · Tienda online",

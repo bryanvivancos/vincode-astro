@@ -40,6 +40,7 @@ const serviceSchema = {
                 })
                 .optional(),
             ctaLabel: z.string().optional(),
+            fillGallery: z.boolean().optional(),
         })
     ),
     faqData: z.array(

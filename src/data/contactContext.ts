@@ -57,9 +57,10 @@ const SERVICES: Record<string, Omit<ContactService, "id">> = {
         message:
             "Hola, estoy interesado en el servicio de Software Licenciado de VINCODE.",
     },
-    "punto-de-venta": {
-        label: "VIN CASH",
-        message: "Hola, estoy interesado en el servicio de VIN CASH de VINCODE.",
+    vinpos: {
+        label: "VINPOS",
+        message:
+            "Hola, estoy interesado en VINPOS, el sistema de inventario, almacenes y punto de venta de VINCODE.",
     },
     "sistema-para-restaurante": {
         label: "VIN REST",
@@ -86,7 +87,11 @@ const ALIASES: Record<string, string> = {
     portfolio: "diseno-portafolio-profesional",
     "setup-web": "setup-web-y-asesoria-seo",
     "technique-support": "software-licenciado",
-    "point-of-service": "punto-de-venta",
+    "sistema-de-inventario-y-punto-de-venta": "vinpos",
+    "punto-de-venta": "vinpos",
+    vincash: "vinpos",
+    "vin-cash": "vinpos",
+    "point-of-service": "vinpos",
     "vin-rest": "sistema-para-restaurante",
 };
 

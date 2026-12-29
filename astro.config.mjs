@@ -17,6 +17,14 @@ export default defineConfig({
          status: 301,
          destination: "/servicios/desarrollo-de-tiendas-online",
       },
+      "/servicios/punto-de-venta": {
+         status: 301,
+         destination: "/servicios/sistema-de-inventario-y-punto-de-venta",
+      },
+      "/services/point-of-service": {
+         status: 301,
+         destination: "/servicios/sistema-de-inventario-y-punto-de-venta",
+      },
    },
    
    build: {

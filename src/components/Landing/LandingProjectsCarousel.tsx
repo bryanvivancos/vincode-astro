@@ -23,13 +23,18 @@ function ProjectCard({ project }: { project: FeaturedProject }) {
         <img
           src={project.image}
           alt={project.imageAlt}
-          className="pointer-events-none aspect-video w-full object-cover"
+          className={`pointer-events-none aspect-video w-full ${project.imageFit === "contain" ? "bg-[#edf3fb] object-contain" : "object-cover"}`}
           draggable={false}
           loading="lazy"
           decoding="async"
           width={800}
           height={450}
         />
+        {project.imageNote && (
+          <figcaption className="border-t border-border px-3 py-2 text-[11px] leading-relaxed text-text-secondary">
+            {project.imageNote}
+          </figcaption>
+        )}
       </figure>
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div>

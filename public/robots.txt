@@ -54,8 +54,9 @@ Allow: /servicios/software-licenciado/
 Allow: /servicios/sistema-carteleria-digital/
 Allow: /servicios/pagina-web-de-reservas/
 Allow: /servicios/desarrollo-de-tiendas-online/
+Allow: /servicios/sistema-de-inventario-y-punto-de-venta/
+# /servicios/punto-de-venta/ ya no está bloqueado: responde 301 a la ficha nueva y el rastreador debe poder leerlo.
 
-Disallow: /servicios/punto-de-venta/
 Disallow: /servicios/sistema-para-restaurante/
 
 
@@ -67,7 +68,7 @@ Disallow: /servicios/sistema-para-restaurante/
 # Allow: /services/technique-support/
 # Allow: /services/vin-display/
 # Allow: /services/pagina-web-de-reservas/
-Disallow: /services/point-of-service/
+# /services/point-of-service/ ya no está bloqueado: responde 301 a la ficha en español y el rastreador debe poder leerlo.
 Disallow: /services/ecommerce/
 Disallow: /services/vin-rest/
 

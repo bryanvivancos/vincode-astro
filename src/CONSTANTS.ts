@@ -48,6 +48,19 @@ export const navbar_items = [
 // PROYECTOS
 export const projects = [
   {
+    title: 'Sistema de inventario, almacenes y punto de venta para Coralla',
+    product: 'VINPOS',
+    description: 'Sistema diseñado para centralizar la gestión de productos, inventario, almacenes, ventas y movimientos de caja de Coralla, facilitando el control de sus operaciones comerciales.',
+    category: 'Desarrollo de software a medida',
+    img: '/vinpos-pos.webp',
+    imgGallery: ['vinpos-pos', 'vinpos-productos', 'vinpos-dashboard'],
+    imageNote: 'Capturas de la versión demostrativa de VINPOS, con datos ficticios. No muestran datos reales de Coralla.',
+    url: '/servicios/sistema-de-inventario-y-punto-de-venta',
+    goToWeb: false,
+    ctaLabel: 'Conocer VINPOS',
+    fillGallery: true
+  },
+  {
     title: 'EUFORIA Makeup Store',
     description: 'Tienda online de maquillaje con catálogo organizado por categorías, variantes de productos, carrito y pedidos por WhatsApp.',
     category: 'Tienda online',

@@ -4,6 +4,16 @@
       "source": "/servicios/creacion-paginas-web-e-commerce/",
       "destination": "/servicios/desarrollo-de-tiendas-online",
       "statusCode": 301
+    },
+    {
+      "source": "/servicios/punto-de-venta/",
+      "destination": "/servicios/sistema-de-inventario-y-punto-de-venta",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/point-of-service/",
+      "destination": "/servicios/sistema-de-inventario-y-punto-de-venta",
+      "statusCode": 301
     }
   ],
   "rewrites": [
